@@ -1,0 +1,15 @@
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+node_modules/
+*.zip
+
+# AI agent / editor config (not part of the public release)
+.claude/
+.cursor/
+.cursorrules
+.cursorignore
+CLAUDE.md
+AGENTS.md

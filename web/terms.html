@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Pukar terms (draft)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",sans-serif;font-size:1.25rem;line-height:1.6;max-width:46rem;margin:0 auto;padding:1rem;color:#111;background:#fff}
+  h1{font-size:1.8rem}h2{font-size:1.4rem;margin-top:2rem}a{color:#0b57d0}
+  .back{display:inline-block;padding:0.6rem 0;font-size:1.1rem}
+  </style>
+</head>
+<body>
+<p class="back"><a href="index.html">&larr; Back to Pukar</a></p>
+<h1 id="pukar-terms-of-use-draft-v0.1-2026-11-15">Pukar: terms of use
+(DRAFT v0.1, 2026-11-15)</h1>
+<p><strong>Status.</strong> A plain-language draft written by Claude. It
+has not been reviewed by a lawyer and is not legal advice. Items in
+[square brackets] must be completed by the operator, and the whole
+document needs legal review before a pilot or public use (decision
+D20).</p>
+<h2 id="what-pukar-is">1. What Pukar is</h2>
+<p>Pukar is a prototype of a voice-first helper for older people who may
+be the target of “digital arrest” scams, where callers pretend to be
+police or CBI officers and keep a person on a video call. This version
+is a <strong>simulation</strong> in a web page. No real phone line,
+WhatsApp, SMS or family alert exists in it.</p>
+<h2 id="what-pukar-is-not">2. What Pukar is not</h2>
+<p>Pukar is not the police, a government body, a bank, a lawyer or an
+emergency service, and is not connected to the CBI, the police or the
+national cyber-crime helpline. It cannot stop a scam, recover money or
+promise that a scam will be detected. It cannot tell if a “No” answer is
+truthful.</p>
+<h2 id="if-you-think-you-are-being-scammed">3. If you think you are
+being scammed</h2>
+<p>Hang up. Call your family. If money was sent, call 1930, the
+cyber-crime helpline named in this project’s notes [verify the number
+and its current status before launch]. If anyone calls back, do not
+answer. Do not rely on this prototype for any real emergency.</p>
+<h2 id="safe-use">4. Safe use</h2>
+<ul>
+<li>Use the sample family or made-up details. Do not enter real names,
+phone numbers, bank details or code words.</li>
+<li>Pukar never asks for an OTP, Aadhaar, card or account number and
+never sends links. Anything claiming to be Pukar that does is not
+Pukar.</li>
+<li>Voice features depend on your browser and device and may fail, be
+slow or sound unnatural. Use the buttons if they do.</li>
+<li>Hindi and Telugu wording has not been checked by a native speaker.
+It may be wrong.</li>
+</ul>
+<h2 id="testing-the-prototype">5. Testing the prototype</h2>
+<p>If you are testing for us, you agree that we may use your feedback to
+improve Pukar without paying you or crediting you. You may stop at any
+time. We will not record your voice unless you agree beforehand.</p>
+<h2 id="a-pilot-if-one-happens">6. A pilot, if one happens</h2>
+<p>Enrolment in a real pilot will have its own consent form and notice.
+A family member who enrols a senior should first explain Pukar to her
+and get her agreement. [Pilot terms to be written.]</p>
+<h2 id="no-warranty-limits-on-liability">7. No warranty, limits on
+liability</h2>
+<p>The prototype is provided as it is. To the extent the law allows, we
+do not promise that it works, is accurate or is available, and we are
+not liable for loss from using it or relying on it. [Lawyer to draft
+this section to fit Indian law; do not rely on this wording.]</p>
+<h2 id="misuse">8. Misuse</h2>
+<p>Do not copy Pukar to pretend to be a real helpline, do not use it to
+deceive anyone, and do not try to break or overload it.</p>
+<h2 id="changes-law-and-contact">9. Changes, law and contact</h2>
+<p>We may change these terms and will update the date above. [Governing
+law and courts: to be confirmed by a lawyer, likely India and a court at
+the operator’s location.] Contact: [contact email].</p>
+</body>
+</html>

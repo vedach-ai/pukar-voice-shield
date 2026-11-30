@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Pukar privacy (draft)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",sans-serif;font-size:1.25rem;line-height:1.6;max-width:46rem;margin:0 auto;padding:1rem;color:#111;background:#fff}
+  h1{font-size:1.8rem}h2{font-size:1.4rem;margin-top:2rem}a{color:#0b57d0}
+  .back{display:inline-block;padding:0.6rem 0;font-size:1.1rem}
+  </style>
+</head>
+<body>
+<p class="back"><a href="index.html">&larr; Back to Pukar</a></p>
+<h1 id="pukar-privacy-notice-draft-v0.1-2026-11-15">Pukar: privacy
+notice (DRAFT v0.1, 2026-11-15)</h1>
+<p><strong>Status.</strong> A plain-language draft written by Claude for
+the project. It has not been reviewed by a lawyer and is not legal
+advice. Items in [square brackets] are placeholders the operator must
+fill in. Before any pilot or public launch it needs legal review
+(decision D20), including checking what Indian data-protection law
+requires for a notice and for consent.</p>
+<h2 id="who-is-responsible">1. Who is responsible</h2>
+<p>[Operator name and address] (“we”). Contact: [contact email].
+Grievance contact: [name and email].</p>
+<h2 id="what-this-notice-covers">2. What this notice covers</h2>
+<ol type="a">
+<li>The <strong>prototype</strong>: the Pukar web page that exists
+today. (b) A <strong>pilot</strong>: what we plan to do if real
+households are enrolled. The pilot is not live. Nothing in section 4
+happens today.</li>
+</ol>
+<h2 id="the-prototype-today">3. The prototype (today)</h2>
+<p><strong>What the page does with what you type.</strong> Names, phone
+numbers, the code word, family messages and notes stay in your browser’s
+memory for as long as the page is open. The page itself sends none of it
+to us or to anyone else, has no accounts, no analytics, no advertising,
+and does not use cookies or browser storage. It loads no outside
+scripts, fonts or trackers. Closing or reloading the page erases what
+you entered. Please do not type real personal data: use the sample
+family or made-up details.</p>
+<p><strong>Voice features use your browser, not us.</strong> These are
+provided by your browser or device, and we do not control them: -
+<strong>Listening (speech recognition).</strong> In some browsers,
+including Chrome, your voice is sent to the browser maker’s online
+service to be turned into text. We do not receive it. If you do not want
+this, do not press the microphone: every question can be answered with
+the Yes and No buttons or the keypad. - <strong>Speaking
+(voices).</strong> Pukar’s spoken lines come from voices on your device.
+Some voices are online voices, so the text of a line, which can include
+the sample name, may be sent to the voice provider. If your device has
+no voice for a language, Pukar shows captions only. - <strong>Microphone
+permission.</strong> Your browser asks before the microphone is used.
+You can refuse; the page still works with buttons. - <strong>Recording a
+family message.</strong> A recording you make stays in memory and is
+lost on reload. It is not uploaded.</p>
+<p><strong>Tester notes.</strong> The notes panel builds text on your
+screen from what you fill in, plus your device and browser description
+and the list of voices found. Nothing is sent. You choose whether to
+copy it and send it to the person running the test. That message goes
+through whichever app you use to send it.</p>
+<p><strong>Hosting.</strong> If the page is hosted on a website host,
+that host may keep ordinary visit logs (for example your network address
+and the time). We do not control those logs. [Name the host once
+chosen.]</p>
+<h2 id="a-pilot-planned-not-live">4. A pilot (planned, not live)</h2>
+<p><strong>What we would collect.</strong> The senior’s first name and
+language, one or more family phone numbers, a secret code word (stored
+in a protected form, never spoken or shown by Pukar), an optional
+recorded family voice message, the time of each call to Pukar, the
+answers given (yes, no, not sure), and the alerts sent to the family.
+<strong>What we would never ask for.</strong> An OTP, Aadhaar number,
+card number or bank account number. Pukar never asks for these and never
+sends links. If anything claiming to be Pukar asks for them, it is not
+Pukar. <strong>Calls.</strong> We would not record call audio by
+default. [If recognition is done by a provider, name it and say whether
+audio leaves India.] <strong>Why.</strong> Only to answer the senior’s
+call, tell the family, and test whether the service helps. Not for
+advertising, and we would not sell the data. <strong>Who else handles
+it.</strong> Service providers for the phone number, SMS or WhatsApp
+messages: [names to be chosen]. Family members you name receive alerts.
+We would share information with police or other authorities only where
+the law requires or the person asks us to. <strong>Consent.</strong> The
+senior should agree to being enrolled; a family member’s agreement alone
+may not be enough. [Lawyer to confirm the consent wording and how it is
+recorded.] <strong>How long.</strong> [Retention period, for example a
+stated number of days after the last call], then deletion. A person can
+ask for earlier deletion. <strong>Your choices.</strong> To ask what we
+hold, correct it, delete it or withdraw consent, write to [contact
+email]. We will reply within [period]. [Lawyer to align this section
+with the rights and timelines in the applicable law.] <strong>Security
+(planned).</strong> Code words stored in protected form, no personal
+details in alert texts, access limited to named staff, minimal
+retention. These are plans, not yet tested.</p>
+<h2 id="children">5. Children</h2>
+<p>Pukar is for older adults and their families and is not aimed at
+children.</p>
+<h2 id="changes">6. Changes</h2>
+<p>We will update this notice before the pilot starts and show the date
+at the top.</p>
+<h2 id="open-items-for-the-lawyer">7. Open items for the lawyer</h2>
+<p>Notice and consent requirements for a senior enrolled through family;
+consent for voice recordings; use of speech vendors and whether audio
+leaves India; retention and deletion; breach handling; registration
+needed for SMS and WhatsApp messages; who the operating entity is.</p>
+</body>
+</html>

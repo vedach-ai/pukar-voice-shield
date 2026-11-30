@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pukar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="bar">
+    <h1>Pukar <span class="te">పుకార్</span> <span class="hi">पुकार</span></h1>
+    <span id="bar-screen" class="bar-screen" hidden></span>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="te" id="lang-te" lang="te">తెలుగు</button>
+      <button type="button" data-lang="hi" id="lang-hi" lang="hi">हिन्दी</button>
+      <button type="button" data-lang="en" id="lang-en" lang="en">English</button>
+    </div>
+    <button type="button" id="btn-info" class="barbtn" aria-expanded="false" aria-controls="bar-note" data-i18n="ui_info"></button>
+    <button type="button" id="btn-min" class="barbtn" aria-expanded="true" aria-controls="bar-body" data-i18n="ui_minimize"></button>
+  </div>
+  <div id="bar-body">
+    <nav class="primary-nav" role="tablist" aria-label="Pukar">
+      <button type="button" id="tab-home" data-screen="home"><span data-i18n="ui_tab_home"></span></button>
+      <button type="button" id="tab-setup" data-screen="setup"><span class="full" data-i18n="ui_tab_setup"></span><span class="short" data-i18n="ui_tab_setup_s"></span></button>
+      <button type="button" id="tab-coord" data-screen="coord"><span class="full" data-i18n="ui_tab_coord"></span><span class="short" data-i18n="ui_tab_coord_s"></span></button>
+    </nav>
+    <p id="bar-note" class="note" data-i18n="ui_prototype" hidden></p>
+  </div>
+</header>
+
+<main>
+<section id="screen-home" class="emergency-home">
+  <div class="emergency-card">
+    <h2 data-i18n="ui_home_title"></h2>
+    <p class="home-explain" data-i18n="ui_home_explain"></p>
+    <fieldset class="has home-from">
+      <legend data-i18n="ui_calling_from"></legend>
+      <label><input type="radio" name="home-from" id="home-own" value="own" checked> <span data-i18n="ui_own"></span></label>
+      <label><input type="radio" name="home-from" id="home-other" value="other"> <span data-i18n="ui_other"></span></label>
+    </fieldset>
+    <button type="button" id="btn-home-call" class="emergency-call" data-i18n="ui_home_call"></button>
+    <button type="button" id="btn-home-practice" class="practice-call" data-i18n="ui_home_practice"></button>
+    <button type="button" id="btn-home-chat" class="text-action" data-i18n="ui_home_chat"></button>
+    <p id="home-msg" class="warn" role="status" aria-live="polite"></p>
+    <p class="home-who" data-i18n="ui_home_who"></p>
+  </div>
+</section>
+
+<section id="screen-setup">
+<div class="hero" id="hero-setup"><h2 data-i18n="hero_setup_t"></h2><p data-i18n="hero_setup_s"></p></div>
+<div class="setup-primary">
+  <label for="f-name" data-i18n="ui_name"></label>
+  <input id="f-name" type="text" autocomplete="off">
+  <label for="f-code" data-i18n="ui_code"></label>
+  <input id="f-code" type="text" autocomplete="off">
+  <label for="f-message" data-i18n="ui_family_message"></label>
+  <input id="f-message" type="text" maxlength="180" autocomplete="off">
+  <label for="f-phone" data-i18n="ui_phone"></label>
+  <input id="f-phone" type="tel" autocomplete="off">
+</div>
+
+  <details class="optional-panel">
+    <summary data-i18n="ui_more_options"></summary>
+    <div class="optional-content">
+      <label data-i18n="ui_record"></label>
+      <div class="row">
+        <button type="button" id="btn-rec" data-i18n="ui_record"></button>
+        <button type="button" id="btn-rec-stop" data-i18n="ui_stop" hidden></button>
+      </div>
+      <p id="rec-status" aria-live="polite"></p>
+      <audio id="rec-audio" controls hidden></audio>
+
+      <label for="f-pin" data-i18n="ui_pin"></label>
+      <input id="f-pin" type="text" inputmode="numeric" autocomplete="off">
+
+      <label for="f-hold" data-i18n="ui_hold_key"></label>
+      <select id="f-hold"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option selected>9</option></select>
+
+      <label for="f-senior-phone" data-i18n="ui_senior_phone"></label>
+      <input id="f-senior-phone" type="tel" autocomplete="off">
+
+      <label for="f-email" data-i18n="ui_family_email"></label>
+      <input id="f-email" type="email" autocomplete="off">
+
+      <label for="f-bank-name" data-i18n="ui_bank_name"></label>
+      <input id="f-bank-name" type="text" autocomplete="off">
+
+      <label for="f-bank-phone" data-i18n="ui_bank_phone"></label>
+      <input id="f-bank-phone" type="tel" autocomplete="off">
+
+      <label for="f-bank-email" data-i18n="ui_bank_email"></label>
+      <input id="f-bank-email" type="email" autocomplete="off">
+
+      <label for="f-cyber-email" data-i18n="ui_cyber_email"></label>
+      <input id="f-cyber-email" type="email" autocomplete="off">
+
+      <fieldset class="alert-channels">
+        <legend data-i18n="ui_fam_chan"></legend>
+        <label><input type="checkbox" name="f-fam" value="card" checked> <span data-i18n="ui_fam_card"></span></label>
+        <label><input type="checkbox" name="f-fam" value="sms"> <span data-i18n="ui_fam_sms"></span></label>
+        <label><input type="checkbox" name="f-fam" value="voice"> <span data-i18n="ui_fam_voice"></span></label>
+        <label><input type="checkbox" name="f-fam" value="wa"> <span data-i18n="ui_fam_wa"></span></label>
+      </fieldset>
+    </div>
+  </details>
+
+
+  <fieldset class="alert-channels">
+    <legend data-i18n="ui_consent_title"></legend>
+    <p id="consent-note" data-i18n="ui_consent_note"></p>
+    <label for="f-demo-consent" data-i18n="ui_consent_code"></label>
+    <input id="f-demo-consent" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="consent-note">
+  </fieldset>
+  <div class="row">
+    <button type="button" id="btn-save" class="primary" data-i18n="ui_save"></button>
+    <button type="button" id="btn-save-practice" data-i18n="ui_save_practice"></button>
+    <button type="button" id="btn-sample" data-i18n="ui_sample"></button>
+    <button type="button" id="btn-hyd-demo" data-i18n="ui_hyd_demo"></button>
+  </div>
+  <p id="setup-msg" aria-live="polite"></p>
+
+  <div id="summary-box" class="card" hidden>
+    <p><b data-i18n="ui_pukar_number"></b>: <span id="s-number"></span></p>
+    <p><b data-i18n="ui_wa_link"></b>: <span id="s-wa" class="mono"></span></p>
+    <p><b data-i18n="ui_name"></b>: <span id="s-name"></span></p>
+    <p><b data-i18n="ui_language"></b>: <span id="s-lang"></span></p>
+    <p><b data-i18n="ui_phone"></b>: <span id="s-phone"></span></p>
+    <p><b data-i18n="ui_code"></b>: <span id="s-code">••••</span> <small id="s-code-demo" class="note"></small></p>
+  </div>
+</section>
+
+<section id="screen-sim" hidden>
+<div class="hero" id="hero-sim"><h2 data-i18n="hero_sim_t"></h2></div>
+  <div id="practice-banner" class="banner" hidden data-i18n="ui_practice_banner"></div>
+  <details class="optional-panel pre-call demo-only">
+    <summary data-i18n="ui_pre_call"></summary>
+    <section id="intercept" class="intercept" aria-labelledby="ic-title">
+    <h2 id="ic-title" data-i18n="ui_ic_title"></h2>
+    <div class="vidcall">
+      <p class="simtag" data-i18n="ui_ic_sim"></p>
+      <p class="officer-line" data-i18n="ui_ic_officer"></p>
+    </div>
+    <div class="escape-cue"><b data-i18n="ui_ic_speed_h"></b><p data-i18n="ui_ic_speed"></p></div>
+    <fieldset class="has">
+      <legend data-i18n="ui_ic_has"></legend>
+      <label><input type="radio" name="ic-has" id="ic-one" value="one" checked> <span data-i18n="ui_ic_one"></span></label>
+      <label><input type="radio" name="ic-has" id="ic-two" value="two"> <span data-i18n="ui_ic_two"></span></label>
+    </fieldset>
+    <button type="button" id="btn-escape" class="escape"></button>
+    <p class="note" data-i18n="ui_ic_note"></p>
+    </section>
+  </details>
+  <details class="optional-panel demo-options demo-only">
+    <summary data-i18n="ui_demo_phone"></summary>
+    <div class="devbox">
+    <p><b data-i18n="ui_dev_title"></b></p>
+    <p class="note" data-i18n="ui_dev_help"></p>
+    <div class="row" role="group">
+      <button type="button" data-device="feature" aria-pressed="false" data-i18n="ui_dev_feature"></button>
+      <button type="button" data-device="smart" aria-pressed="true" data-i18n="ui_dev_smart"></button>
+      <button type="button" data-device="wa" aria-pressed="false" data-i18n="ui_dev_wa"></button>
+    </div>
+    <p id="dev-note" class="note"></p>
+        <div id="holdpad" class="card" hidden>
+      <p><b data-i18n="ui_hold_title"></b></p>
+      <p class="note" data-i18n="ui_hold_help"></p>
+      <div class="row"><button type="button" data-hold="1">1</button><button type="button" data-hold="2">2</button><button type="button" data-hold="3">3</button><button type="button" data-hold="4">4</button><button type="button" data-hold="5">5</button><button type="button" data-hold="6">6</button><button type="button" data-hold="7">7</button><button type="button" data-hold="8">8</button><button type="button" data-hold="9">9</button></div>
+      <p id="hold-msg" class="note" aria-live="polite"></p>
+        </div>
+    </div>
+  </details>
+  <div class="grid">
+    <div>
+      <div class="start-actions">
+      <h3 class="step" data-i18n="ui_step_start"></h3>
+      <div class="row">
+        <button type="button" id="btn-hangup" data-i18n="ui_hangup" disabled></button>
+        <button type="button" id="btn-restart" data-i18n="ui_restart" disabled></button>
+      </div>
+      <p id="sim-msg" class="warn" role="status" aria-live="polite"></p>
+      </div>
+
+
+      <h3 class="step" data-i18n="ui_step_call"></h3>
+      <div id="captions" class="captions" aria-live="polite"></div>
+
+      <h3 class="step" data-i18n="ui_step_answers"></h3>
+      <p class="note ans-f" data-i18n="ui_ans_feature"></p>
+
+      <div id="yesno" class="row">
+        <button type="button" id="btn-yes" class="big" data-i18n="ui_yes" disabled></button>
+        <button type="button" id="btn-no" class="big" data-i18n="ui_no" disabled></button>
+        <button type="button" id="btn-mic" class="big mic" aria-pressed="false"><span data-i18n="ui_mic"></span></button>
+      </div>
+      <p id="mic-status" aria-live="polite"></p>
+      <p id="mic-why" class="note" aria-live="polite"></p>
+      <div id="wf-box" class="wf-box ans-s">
+        <label for="wf-say" data-i18n="ui_say_label"></label>
+        <div class="row">
+          <input id="wf-say" type="text" autocomplete="off" placeholder="Press Wispr Flow hotkey &amp; speak in Telugu, Hindi, or English...">
+          <button type="button" id="btn-wf-say" data-i18n="ui_send"></button>
+        </div>
+        <p id="wf-intent" class="note" aria-live="polite"></p>
+      </div>
+
+      <div id="keypad" class="keypad" role="group" aria-label="keypad">
+        <div id="kp-display" class="kpd" aria-hidden="true"></div>
+        <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+        <button type="button" data-key="*">*</button><button type="button" data-key="0">0</button><button type="button" data-key="#">#</button>
+        <p class="note kph" data-i18n="ui_keys"></p>
+      </div>
+
+      <div id="code-row" class="row" hidden>
+        <label for="in-code" class="code-label" data-i18n="ui_code_label"></label>
+        <p id="code-hint" class="note demo-note" hidden></p>
+        <input id="in-code" type="text" autocomplete="off" aria-label="code">
+        <button type="button" id="btn-code" data-i18n="ui_send"></button>
+      </div>
+      <div id="details-row" class="row" hidden>
+        <input id="in-amount" type="text" inputmode="numeric" autocomplete="off" aria-label="amount" placeholder="">
+        <input id="in-time" type="text" autocomplete="off" aria-label="time" placeholder="">
+        <button type="button" id="btn-details" data-i18n="ui_send"></button>
+      </div>
+
+      <details class="optional-panel demo demo-only demo-during">
+        <summary data-i18n="ui_demo_options"></summary>
+        <p class="note" data-i18n="ui_demo_help"></p>
+        <div class="row">
+          <input id="sim-say" type="text" autocomplete="off" aria-label="say">
+          <button type="button" id="btn-sim-say" data-i18n="ui_sim_say"></button>
+        </div>
+        <div class="row">
+          <button type="button" id="btn-sim-silence" data-i18n="ui_sim_silence"></button>
+          <button type="button" id="btn-sim-lowconf" data-i18n="ui_sim_lowconf"></button>
+        </div>
+      </details>
+
+      <details id="wispr-card" class="optional-panel wispr demo-only demo-during">
+        <summary id="wispr-title" data-i18n="ui_wispr_title"></summary>
+        <div class="optional-content">
+        <p class="note" data-i18n="ui_wispr_help"></p>
+        <div class="row">
+          <button type="button" data-wispr="te" data-i18n="ui_wispr_te"></button>
+          <button type="button" data-wispr="hi" data-i18n="ui_wispr_hi"></button>
+          <button type="button" data-wispr="en" data-i18n="ui_wispr_en"></button>
+        </div>
+        <p id="wispr-msg" class="note" aria-live="polite"></p>
+        <div id="wispr-output" class="wispr-output" aria-live="polite">
+          <p><b data-i18n="ui_wispr_raw"></b>: <span id="wispr-raw">—</span></p>
+          <p><b data-i18n="ui_wispr_clean"></b>: <span id="wispr-clean">—</span></p>
+          <p><b data-i18n="ui_wispr_intent"></b>: <span id="wispr-intent">—</span></p>
+          <p><b data-i18n="ui_wispr_latency"></b>: <span id="wispr-latency">—</span></p>
+        </div>
+        </div>
+      </details>
+    </div>
+
+    <aside class="card" aria-label="Family alerts">
+      <h2 data-i18n="ui_family_panel"></h2>
+      <div id="alerts"><p id="no-alerts" data-i18n="ui_no_alerts"></p></div>
+      <div id="summary-out" hidden>
+        <h2 data-i18n="summary_title"></h2>
+        <ul id="summary-list"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="screen-coord" hidden>
+  <div class="hero" id="hero-coord"><h2 data-i18n="hero_coord_t"></h2><p data-i18n="hero_coord_s"></p></div>
+  <div id="coord-body" class="card"></div>
+</section>
+
+<section id="screen-chat" hidden>
+<div class="hero" id="hero-chat"><h2 data-i18n="hero_chat_t"></h2><p data-i18n="hero_chat_s"></p></div>
+  <p id="chat-msg" aria-live="polite"></p>
+  <div class="phones">
+    <details class="optional-panel chat-side">
+      <summary data-i18n="ui_chat_setup_options"></summary>
+      <div class="phone">
+      <h2 data-i18n="ui_chat_p1"></h2>
+      <h3 id="chat-setup-title"></h3>
+      <p data-i18n="ui_nothing_installed"></p>
+      <ul id="chat-steps" class="steps"></ul>
+      <button type="button" id="chat-finish" class="primary" data-i18n="ui_finish"></button>
+      <p id="chat-finish-msg" aria-live="polite"></p>
+      </div>
+    </details>
+    <div class="card phone wa">
+      <h2 data-i18n="ui_chat_p2"></h2>
+      <div class="chat-head"><span class="avatar" aria-hidden="true"></span><b data-i18n="ui_chat_name"></b></div>
+      <div class="row chat-actions">
+        <button type="button" id="chat-open" class="call" data-i18n="ui_open_chat"></button>
+        <button type="button" id="chat-practice" data-i18n="ui_practice"></button>
+        <button type="button" id="chat-hangup" data-i18n="ui_hangup" disabled></button>
+        <button type="button" id="chat-restart" data-i18n="ui_restart" disabled></button>
+      </div>
+      <div id="chat-log" class="chat-log" aria-live="polite"><p id="chat-hint" data-i18n="ui_chat_start"></p></div>
+      <div class="chat-controls">
+        <div class="quick">
+          <button type="button" id="chat-yes" class="big" data-i18n="ui_yes" disabled></button>
+          <button type="button" id="chat-no" class="big" data-i18n="ui_no" disabled></button>
+        </div>
+        <p id="chat-code-hint" class="note demo-note" hidden></p>
+        <p id="chat-mic-status" aria-live="polite"></p>
+        <p id="chat-mic-why" class="note" aria-live="polite"></p>
+        <label for="chat-text" class="wf-label" data-i18n="ui_say_label"></label>
+        <div class="wa-input">
+          <input id="chat-text" type="text" autocomplete="off" placeholder="Press Wispr Flow hotkey &amp; speak in Telugu, Hindi, or English..." disabled>
+          <button type="button" id="chat-send" data-i18n="ui_send" disabled></button>
+          <button type="button" id="chat-mic" class="mic" aria-pressed="false" disabled><span data-i18n="ui_mic"></span></button>
+        </div>
+        <p id="chat-intent" class="note" aria-live="polite"></p>
+      </div>
+      <details class="demo"><summary data-i18n="ui_demo"></summary>
+        <div class="row"><button type="button" id="chat-silence" data-i18n="ui_sim_silence"></button></div>
+      </details>
+      <p class="note" data-i18n="ui_chat_est"></p>
+    </div>
+    <details class="optional-panel chat-side">
+      <summary data-i18n="ui_chat_alert_options"></summary>
+      <div class="phone">
+      <h2 data-i18n="ui_chat_p3"></h2>
+      <div id="chat-alerts"></div>
+      <p id="chat-no-alerts" data-i18n="ui_no_alerts"></p>
+      </div>
+    </details>
+  </div>
+</section>
+</main>
+<footer class="legal"><a href="privacy.html">Privacy notice</a> &middot; <a href="terms.html">Terms of use</a> <span>(drafts, not yet reviewed by a lawyer)</span></footer>
+
+<script src="src/strings.js"></script>
+<script src="src/interpret.js"></script>
+<script src="src/wisprCleanup.js"></script>
+<script src="src/bankRiskFlag.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/adapters.js"></script>
+<script src="src/answers.js"></script>
+<script src="src/voiceClips.js"></script>
+<script src="src/device.js"></script>
+<script src="src/chat.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
