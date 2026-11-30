@@ -5,7 +5,7 @@ Start with the demo profile: Family setup, then **Load Hyderabad demo profile** 
 ## The basic flow (what a senior sees)
 
 1. **Home.** Choose **Calling from: her own phone / another phone**, then **Call Pukar now**, **Practice** or **WhatsApp chat**.
-2. **Call.** Pukar greets her and asks if someone is scaring her or asking for money. She answers with `1 Yes` / `2 No`, the **Mic**, or the Wispr Flow / type box. Her answer appears in the transcript at once.
+2. **Call.** Pukar greets her and asks if someone is scaring her or asking for money. She answers with `1 Yes` / `2 No` (click them, or press the **1** or **2** key on your keyboard when you are not typing in a box; in feature-phone mode the keys press the on-screen keypad, and **0** says it again), the **Mic**, or the Wispr Flow / type box. Her answer appears in the transcript at once.
 3. **From another phone**, Pukar first asks for the secret code word (type it or say it; it shows as dots). Three wrong tries end the call and alert the family.
 4. **Ending.** Pukar tells her to stop, not to pay or share an OTP, to hang up and call her family, and what to do if they call back. If money was sent it points to 1930 and prepares a short summary.
 5. **Family and bank.** The Demo and pilot screen shows the alerts, the four-field Bank Risk Flag and three draft emails. Practice sends nothing.

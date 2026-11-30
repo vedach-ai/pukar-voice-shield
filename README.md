@@ -28,7 +28,7 @@ None. The app reads **no environment variables** and needs **no API keys**, so t
 
 1. **Family setup** → press **Load Hyderabad demo profile** (fills a demo senior, family and bank branch), then Save. The demo profile's secret code word is shown in brackets on screen, for demonstration only.
 2. **Home** → choose **Calling from: her own phone / another phone**, then **Practice** (no alerts, flags or emails fire), **Call Pukar now**, or **WhatsApp chat**. From another phone Pukar asks for the secret code word first (demo code word: `mango`).
-3. Answer with the `1` / `2` buttons, the **Mic**, or by typing or dictating with **Wispr Flow** in the answer box. Whatever is said or typed is shown in the transcript (the code word shows as dots).
+3. Answer with the on-screen `1 Yes` / `2 No` buttons or the **keyboard keys 1 and 2** (while you are not typing in a box), the **Mic**, or by typing or dictating with **Wispr Flow** in the answer box. Whatever is said or typed is shown in the transcript (the code word shows as dots).
 4. **Demo & pilot** → the neutral start alert, the escalation alert, the minimal Bank Risk Flag, and three **Draft email** links (family, bank fraud contact, cybersecurity contact) that open your own email app. Pukar sends nothing itself.
 
 Switch between **తెలుగు / हिन्दी / English** at any time with the language bar. `docs/DEMO_GUIDE.md` explains the demo panels on the Call screen (phone type, hold-to-call, test helpers, Wispr cleanup samples).

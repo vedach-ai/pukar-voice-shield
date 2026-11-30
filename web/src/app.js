@@ -575,6 +575,17 @@
     $('btn-mic').addEventListener('click', () => setMic(!app.micOn));
     $('btn-code').addEventListener('click', () => { const v = $('in-code').value; $('in-code').value = ''; run({ type: 'ANSWER', text: v, source: 'typed' }); });
     $('in-code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-code').click(); });
+    // The number keys 1 and 2 answer yes and no, like the on-screen buttons (and 0 repeats on a feature phone). Only while a call or
+    // chat is running and the person is not typing in a box, so the code word, amount and time can still contain digits (CR-086).
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.altKey || e.metaKey || !app.running || (e.key !== '1' && e.key !== '2' && e.key !== '0')) return;
+      const tag = e.target && e.target.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+      let b = null;
+      if (app.view === 'chat') b = e.key === '1' ? $('chat-yes') : e.key === '2' ? $('chat-no') : null;
+      else if ($('screen-sim').classList.contains('dev-feature')) b = document.querySelector('#keypad [data-key="' + e.key + '"]');
+      else b = e.key === '1' ? $('btn-yes') : e.key === '2' ? $('btn-no') : null;
+      if (b && !b.disabled && b.offsetParent !== null) { e.preventDefault(); b.click(); }
+    });
     $('btn-details').addEventListener('click', () => {
       run({ type: 'DETAILS', amount: $('in-amount').value, time: $('in-time').value });
       $('in-amount').value = ''; $('in-time').value = '';
