@@ -1,5 +1,17 @@
 {
   "clips": {
+    "te/scam_line": "te/scam_line.webm",
+    "te/scam_line_chat": "te/scam_line_chat.webm",
+    "te/ack_worry": "te/ack_worry.webm",
+    "te/dont_send": "te/dont_send.webm",
+    "hi/scam_line": "hi/scam_line.webm",
+    "hi/scam_line_chat": "hi/scam_line_chat.webm",
+    "hi/ack_worry": "hi/ack_worry.webm",
+    "hi/dont_send": "hi/dont_send.webm",
+    "en/scam_line": "en/scam_line.webm",
+    "en/scam_line_chat": "en/scam_line_chat.webm",
+    "en/ack_worry": "en/ack_worry.webm",
+    "en/dont_send": "en/dont_send.webm",
     "en/advice_unsure": "en/advice_unsure.webm",
     "en/ask_code": "en/ask_code.webm",
     "en/ask_details": "en/ask_details.webm",
@@ -30,8 +42,6 @@
     "en/q_money_alt": "en/q_money_alt.webm",
     "en/retry": "en/retry.webm",
     "en/retry_text": "en/retry_text.webm",
-    "en/scam_line": "en/scam_line.webm",
-    "en/scam_line_chat": "en/scam_line_chat.webm",
     "hi/advice_unsure": "hi/advice_unsure.webm",
     "hi/ask_code": "hi/ask_code.webm",
     "hi/ask_details": "hi/ask_details.webm",
@@ -62,8 +72,6 @@
     "hi/q_money_alt": "hi/q_money_alt.webm",
     "hi/retry": "hi/retry.webm",
     "hi/retry_text": "hi/retry_text.webm",
-    "hi/scam_line": "hi/scam_line.webm",
-    "hi/scam_line_chat": "hi/scam_line_chat.webm",
     "te/advice_unsure": "te/advice_unsure.webm",
     "te/ask_code": "te/ask_code.webm",
     "te/ask_details": "te/ask_details.webm",
@@ -93,8 +101,6 @@
     "te/q_money": "te/q_money.webm",
     "te/q_money_alt": "te/q_money_alt.webm",
     "te/retry": "te/retry.webm",
-    "te/retry_text": "te/retry_text.webm",
-    "te/scam_line": "te/scam_line.webm",
-    "te/scam_line_chat": "te/scam_line_chat.webm"
+    "te/retry_text": "te/retry_text.webm"
   }
 }

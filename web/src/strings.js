@@ -61,9 +61,9 @@
       te: 'మీకు అనుమానంగా ఉంటే, ఫోన్ పెట్టేసి మీ ఇంట్లో వాళ్ళకి ఫోన్ చేయండి.'
     },
     scam_line: { // BRIEF (en, hi, te)
-      en: 'This is a scam. Do not pay, share an OTP or install anything.',
-      hi: 'यह ठगी है। पैसे मत भेजिए, OTP मत बताइए, कुछ इंस्टॉल मत कीजिए।',
-      te: 'ఇది మోసం. డబ్బు పంపకండి, OTP చెప్పకండి, ఏదీ ఇన్‌స్టాల్ చేయకండి.'
+      en: 'This sounds like a scam. Do not pay, share an OTP or install anything.',
+      hi: 'यह ठगी जैसा लग रहा है। पैसे मत भेजिए, OTP मत बताइए, कुछ इंस्टॉल मत कीजिए।',
+      te: 'ఇది మోసంలా అనిపిస్తోంది. డబ్బు పంపకండి, OTP చెప్పకండి, ఏదీ ఇన్‌స్టాల్ చేయకండి.'
     },
     q_instruct_chat: { // WhatsApp view wording, from the UI concept image (en); hi/te as q_instruct
       en: 'Did they tell you to stay on video, pay, or install anything?',
@@ -76,9 +76,9 @@
       te: 'మీ ఇంట్లో వాళ్ళ వాయిస్ మెసేజ్.'
     },
     scam_line_chat: { // concept image: scam line plus the hang-up advice
-      en: 'This is a scam. Do not pay, share an OTP or install anything. Hang up and call your family.',
-      hi: 'यह ठगी है। पैसे मत भेजिए, OTP मत बताइए, कुछ इंस्टॉल मत कीजिए। फ़ोन काटिए और अपने घर वालों को फ़ोन कीजिए।',
-      te: 'ఇది మోసం. డబ్బు పంపకండి, OTP చెప్పకండి, ఏదీ ఇన్‌స్టాల్ చేయకండి. కాల్ కట్ చేసి మీ కుటుంబానికి కాల్ చేయండి.'
+      en: 'This sounds like a scam. Do not pay, share an OTP or install anything. Hang up and call your family.',
+      hi: 'यह ठगी जैसा लग रहा है। पैसे मत भेजिए, OTP मत बताइए, कुछ इंस्टॉल मत कीजिए। फ़ोन काटिए और अपने घर वालों को फ़ोन कीजिए।',
+      te: 'ఇది మోసంలా అనిపిస్తోంది. డబ్బు పంపకండి, OTP చెప్పకండి, ఏదీ ఇన్‌స్టాల్ చేయకండి. కాల్ కట్ చేసి మీ కుటుంబానికి కాల్ చేయండి.'
     },
     q_money: {
       en: 'Have you already sent money?',
@@ -89,6 +89,16 @@
       en: 'Call 1930 now.',
       hi: 'अभी 1930 पर फ़ोन कीजिए।',
       te: 'ఇప్పుడే 1930 కి ఫోన్ చేయండి.'
+    },
+    ack_worry: { // once per call, before the simpler question, when she says she is scared or alone (CR-099); hi/te drafted by Claude, native review pending
+      en: 'It is all right. We will take it one step at a time.',
+      hi: 'कोई बात नहीं। हम एक-एक करके चलते हैं।',
+      te: 'పర్వాలేదు. ఒక్కొక్కటిగా చూద్దాం.'
+    },
+    dont_send: { // she said she is about to send money (CR-100); hi/te drafted by Claude, native review pending
+      en: 'Please do not send any money. Hang up and call your family now.',
+      hi: 'कृपया पैसे मत भेजिए। फ़ोन काटिए और अभी अपने घर वालों को फ़ोन कीजिए।',
+      te: 'దయచేసి డబ్బు పంపకండి. ఫోన్ పెట్టేసి వెంటనే మీ ఇంట్లో వాళ్ళకి ఫోన్ చేయండి.'
     },
     money_no: {
       en: 'Good. Hang up, and call your family.',
@@ -191,10 +201,15 @@
       hi: '{name} ने {time} पर पुकार को कॉल किया। पुकार को साफ़ पता नहीं चला कि उन्होंने पैसे भेज दिए हैं या नहीं। अभी उन्हें फ़ोन कीजिए। अगर पैसे गए हों तो 1930 पर फ़ोन कीजिए।',
       te: '{name} {time} కి పుకార్‌కి కాల్ చేశారు. వారు డబ్బులు పంపారో లేదో పుకార్‌కి స్పష్టంగా తెలియలేదు. ఇప్పుడే వారికి ఫోన్ చేయండి. డబ్బులు వెళ్ళి ఉంటే 1930 కి ఫోన్ చేయండి.'
     },
-    alert_noinput: { // Pukar could not hear an answer after the retries
-      en: '{name} called Pukar at {time}. Pukar could not hear her answer. Call her now.',
-      hi: '{name} ने {time} पर पुकार को कॉल किया। पुकार को उनका जवाब सुनाई नहीं दिया। अभी उन्हें फ़ोन कीजिए।',
-      te: '{name} {time} కి పుకార్‌కి కాల్ చేశారు. వారి సమాధానం పుకార్‌కి వినపడలేదు. ఇప్పుడే వారికి ఫోన్ చేయండి.'
+    alert_intent: { // she said she is about to send money (question 3): the family must stop it (CR-100)
+      en: '{name} called Pukar at {time}. She said she is about to send money. Call her now and do not let her send it. If money may have gone, call 1930.',
+      hi: '{name} ने {time} पर पुकार को कॉल किया। उन्होंने कहा कि वे पैसे भेजने वाली हैं। अभी उन्हें फ़ोन कीजिए और पैसे भेजने से रोकिए। अगर पैसे गए हों तो 1930 पर फ़ोन कीजिए।',
+      te: '{name} {time} కి పుకార్‌కి కాల్ చేశారు. వారు డబ్బులు పంపబోతున్నారని చెప్పారు. ఇప్పుడే వారికి ఫోన్ చేసి పంపకుండా ఆపండి. డబ్బులు వెళ్ళి ఉంటే 1930 కి ఫోన్ చేయండి.'
+    },
+    alert_noinput: { // Pukar could not hear an answer after the retries: a check-in, never a scam claim (CR-102)
+      en: '{name} called Pukar at {time}. Pukar could not hear her answer. This may be a mistaken call, or she may want to talk. Please call her now to check.',
+      hi: '{name} ने {time} पर पुकार को कॉल किया। पुकार को उनका जवाब सुनाई नहीं दिया। हो सकता है ग़लती से कॉल लगा हो, या वे बात करना चाहती हों। कृपया अभी उन्हें फ़ोन करके पूछ लीजिए।',
+      te: '{name} {time} కి పుకార్‌కి కాల్ చేశారు. వారి సమాధానం పుకార్‌కి వినపడలేదు. పొరపాటున కాల్ అయి ఉండవచ్చు, లేదా వారు మాట్లాడాలనుకుంటున్నారేమో. దయచేసి ఇప్పుడే వారికి ఫోన్ చేసి చూడండి.'
     },
     summary_title: {
       en: 'Summary for the family', hi: 'परिवार के लिए सारांश', te: 'కుటుంబానికి సారాంశం'
@@ -273,6 +288,7 @@
     ui_mic_on: { en: 'Listening... tap to stop', hi: 'सुन रहा है... रोकने के लिए दबाएँ', te: 'వింటోంది... ఆపడానికి నొక్కండి' },
     ui_mic_starting: { en: 'Starting microphone…', hi: 'माइक शुरू हो रहा है…', te: 'మైక్ ప్రారంభమవుతోంది…' },
     ui_mic_buttons: { en: 'Mic paused after two missed answers. Use 1 for Yes or 2 for No.', hi: 'दो बार जवाब नहीं सुनाई दिया। हाँ के लिए 1 या नहीं के लिए 2 दबाएँ।', te: 'రెండుసార్లు సమాధానం వినిపించలేదు. అవును కోసం 1 లేదా కాదు కోసం 2 నొక్కండి.' },
+    ui_mic_idle: { en: 'The microphone works during a call or practice. Start one first.', hi: 'माइक कॉल या अभ्यास के दौरान काम करता है। पहले एक शुरू कीजिए।', te: 'మైక్ కాల్ లేదా ప్రాక్టీస్ సమయంలో పనిచేస్తుంది. ముందు ఒకటి మొదలుపెట్టండి.' },
     ui_mic_none: { en: 'Voice not available in this browser. Use the buttons.', hi: 'इस ब्राउज़र में आवाज़ उपलब्ध नहीं। बटन इस्तेमाल करें।', te: 'ఈ బ్రౌజర్‌లో వాయిస్ లేదు. బటన్లు వాడండి.' },
     ui_family_panel: { en: 'Family alerts', hi: 'परिवार को सूचना', te: 'కుటుంబానికి అలర్ట్' },
     ui_no_alerts: { en: 'No alerts yet.', hi: 'अभी कोई सूचना नहीं।', te: 'ఇంకా అలర్ట్‌లు లేవు.' },

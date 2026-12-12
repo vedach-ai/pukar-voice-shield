@@ -18,12 +18,12 @@
 
   // "I do not know" contains the word for no in Hindi, so hedges are checked first and never read as an answer.
   const UNSURE = /(?:पता नहीं|पता नही|मालूम नहीं|समझ नहीं|pata nahi|pata nahin|malum nahi|samajh nahi|తెలియదు|తెలీదు|తెలియదండి|don'?t know|do not know|not sure|no idea)/iu;
-  function detectIntent(cleaned) {
-    const k = P.interpret.parseAnswer(cleaned).kind;
+  function detectIntent(cleaned, step) {
+    const k = P.interpret.parseAnswer(cleaned, { step }).kind;
     return k === 'yes' ? 'YES' : k === 'no' ? 'NO' : k === 'coercion' ? 'COERCION' : 'UNCLEAR';
   }
 
-  function cleanup(rawText, confidence) {
+  function cleanup(rawText, confidence, step) {
     const raw = String(rawText == null ? '' : rawText);
     const safeConfidence = typeof confidence === 'number' ? confidence : 1;
     if (!raw.trim() || safeConfidence < 0.5) {
@@ -33,7 +33,7 @@
     return {
       rawText: raw,
       cleanedText,
-      detectedIntent: detectIntent(cleanedText),
+      detectedIntent: detectIntent(cleanedText, step),
       latencyMs: Math.min(1900, 140 + cleanedText.length * 12)
     };
   }

@@ -191,7 +191,7 @@
     const inYesNo = app.session && E.YESNO_STEPS.includes(app.session.step);
     if (outEl) note(outEl.id, null);
     if (!inYesNo) return raw;
-    const a = P.answers.fromBox(raw);
+    const a = P.answers.fromBox(raw, app.session.step);
     if (outEl) outEl.textContent = intentLabel(a.intent, app.session.step);
     return a.text;
   }
@@ -217,14 +217,14 @@
 
   function runWispr(rawText, confidence) {
     if (!app.session || app.session.ended) { note('wispr-msg', 'ui_say_ended'); return; }   // no new line, no new 'call ended' caption
-    const result = P.wisprCleanup.cleanup(rawText, confidence);
+    const result = P.wisprCleanup.cleanup(rawText, confidence, app.session.step);
     showWispr(result);
     // A sample sentence is her answer only at a yes or no question. At the code word or the details it is shown, never sent:
     // it would count as a wrong code word (CR-079).
     if (!E.YESNO_STEPS.includes(app.session.step)) { note('wispr-msg', 'ui_wispr_notsent'); return; }
     note('wispr-msg', null);
     // Same single route as the Mic and the box (answers.js): the engine decides, so a scam sentence at the money question is unclear.
-    const a = P.answers.fromMic(rawText, confidence);
+    const a = P.answers.fromMic(rawText, confidence, app.session.step);
     run({ type: 'ANSWER', text: a.text, confidence: a.confidence, source: 'voice', shown: rawText });
   }
   function showSummary(s) {
@@ -295,6 +295,9 @@
     if (!app.speech) return;
     const msg = !app.speech.canListen ? t(app.lang, 'ui_mic_none') : app.micBlocked ? micMessage(app.micError) : (app.micOn ? t(app.lang, 'ui_mic_on') : '');
     $('mic-status').textContent = msg; $('chat-mic-status').textContent = msg;
+    // Hover text: a disabled microphone always says why (no silent greyed-out button).
+    const why = !app.running ? t(app.lang, 'ui_mic_idle') : !app.speech.canListen ? t(app.lang, 'ui_mic_none') : app.buttonsOnly ? t(app.lang, 'ui_mic_buttons') : '';
+    ['btn-mic', 'chat-mic'].forEach(id => { const b = $(id); if (!b) return; if (b.disabled && why) { b.title = why; b.setAttribute('aria-description', why); } else { b.removeAttribute('title'); b.removeAttribute('aria-description'); } });
     if (app.running && app.buttonsOnly && !app.micBlocked) {
       $('mic-status').textContent = $('chat-mic-status').textContent = t(app.lang, 'ui_mic_buttons');
     } else if (app.micOn && !app.micReady) {
@@ -366,6 +369,7 @@
       switch (ef.type) {
         case 'practice_banner': $('practice-banner').hidden = false; break;
         case 'say':
+          if (/^q_(arrest|instruct|money)/.test(ef.key || '')) app.askedKey = ef.key;
           caption(ef.text, ef.speaker === 'officer' ? 'officer' : 'pukar');
           if (!hurry()) await sayLine(ef.key, ef.text);
           break;
@@ -404,8 +408,16 @@
     return '';
   }
 
+  // A tap, key or typed answer that arrives before the current yes/no question has started to be spoken (for example a shaky double tap while
+  // the family message is still playing), must never answer that question unheard: it is ignored (policy P2, D-10).
+  function unheard(ev) {
+    if (ev.type !== 'ANSWER' || app.view !== 'call' || !app.session || app.session.ended || !E.YESNO_STEPS.includes(app.session.step) || app.session.step === 'q_arrest') return false;   // question 1 comes right after pressing Call: never drop it
+    return !String(app.askedKey || '').startsWith(app.session.step);
+  }
+
   // Serialize events so two quick presses cannot interleave.
   function run(ev) {
+    if (unheard(ev)) return app.chain;
     app.pending += 1;
     // Show what she said or pressed AT ONCE, before Pukar finishes whatever it was saying (yes/no questions only; never the code word).
     if (ev.type === 'ANSWER' && app.session && !app.session.ended) {
@@ -420,6 +432,7 @@
       app.pending -= 1;
       if (!app.session) return;
       if (ev.type === 'START' && app.session !== sessAtCall) return;
+      if (unheard(ev)) return;   // re-checked here: an earlier press in the queue may have moved the call on
       app.gen += 1; const myGen = app.gen;
       const { state, effects } = E.dispatch(app.session, ev);
       app.session = state;
@@ -461,7 +474,7 @@
     else {
       // Visible only in the live call transcript; never added to alerts, analytics, or email drafts.
       if (E.YESNO_STEPS.includes(app.session.step)) {
-        const a = P.answers.fromMic(res.text, res.confidence);
+        const a = P.answers.fromMic(res.text, res.confidence, app.session.step);
         run({ type: 'ANSWER', text: a.text, confidence: a.confidence, source: 'voice', shown: res.text });
       } else {
         run({ type: 'ANSWER', text: res.text, confidence: res.confidence, source: 'voice' });
@@ -507,6 +520,7 @@
     if (app.view === 'chat') P.chat.reset(); else { $('captions').replaceChildren(); $('summary-out').hidden = true; }
     const callerType = app.caller;
     app.noVoiceShown = false;
+    app.askedKey = '';   // which yes/no question has started to be spoken in this call (see run)
     app.session = E.createSession({ name: app.setup.name, lang: app.lang, callerType, practice, interactivePractice: true, familyMessage: app.setup.familyMessage, channel: app.view,
       codeWord: app.view === 'chat' ? app.setup.codeWord : dv.codeFor(app.setup, mode), familyNumber: app.setup.familyNumber, hasRecording: app.setup.hasRecording });
     app.tel.startCall({ callerType });
@@ -602,7 +616,7 @@
       en: 'uhh speak softly, CBI officer on video is saying money laundering, do not tell my son and pay now'
     };
     document.querySelectorAll('[data-wispr]').forEach(b => b.addEventListener('click', () => runWispr(wisprSamples[b.dataset.wispr], 0.9)));
-    $('btn-mic').disabled = true; $('chat-mic').disabled = true;
+    $('btn-mic').disabled = true; $('chat-mic').disabled = true; updateMicStatus();
     P.chat.init(app);
     P.device.init(app);
     $('tab-coord').addEventListener('click', () => showScreen('coord'));

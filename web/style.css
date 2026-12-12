@@ -17,7 +17,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 button:focus-visible, input:focus-visible { outline: 4px solid #0b57d0; outline-offset: 2px; }
 .primary { background: #111; color: #fff; }
 .call { background: var(--green); color: #fff; border-color: var(--green); font-size: 1.3rem; min-height: 4rem; padding: 0.5rem 1.5rem; }
-.big { min-height: 4.5rem; min-width: 6rem; font-size: 1.3rem; }
+.big { min-height: 4.5rem; min-width: 6rem; font-size: 1.5rem; }
 .mic { border-radius: 50%; width: 5rem; height: 5rem; }
 .mic[aria-pressed="true"] { background: #b3261e; border-color: #b3261e; color: #fff; }
 input[type=text], input[type=tel], input[type=email] { font: inherit; padding: 0.5rem; border: 2px solid var(--line); border-radius: 0.5rem; min-height: 3rem; width: 100%; max-width: 22rem; }
@@ -97,7 +97,7 @@ label { display: block; margin-top: 0.8rem; font-weight: 600; }
   .caption, .bub .cap, .bub.scam, .bub .dur { font-size: 24px; line-height: 1.35; }
   .bub .dur { font-size: 16px; }
   .caption.note { font-size: 20px; }
-  .big { font-size: 1.3rem; }
+  .big { font-size: 1.5rem; }
   .caption { font-size: 24px; }
   .row { gap: 0.4rem; }
   .row .call { flex: 1 1 100%; }
@@ -216,6 +216,12 @@ header .bar .langs button { display: inline-flex; align-items: center; justify-c
 #screen-sim:not(.running) #keypad { display: none; }
 .dev-feature #btn-mic, .dev-feature #mic-status { display: none; }
 
+/* CR-038 tester notes */
+#fb { max-width: 68rem; margin: 1rem auto; }
+#fb label { display: block; margin-top: 0.8rem; font-size: 1rem; font-weight: 700; }
+#fb textarea { font: inherit; width: 100%; max-width: 40rem; padding: 0.5rem; border: 2px solid var(--line); border-radius: 0.5rem; min-height: 3rem; }
+#fb .row { margin-top: 1rem; }
+#fb-msg { font-size: 1rem; }
 
 /* CR-040 legal footer */
 footer.legal { max-width: 68rem; margin: 1rem auto; padding: 0.5rem 1rem; font-size: 1rem; }
@@ -329,12 +335,14 @@ header .demo-nav button { flex: 0 0 auto; }
   .home-explain { font-size: 1rem; }
 }
 
-/* Wispr Flow dictation boxes */
+/* Optional Sarvam AI BYOK panel and Wispr Flow dictation boxes */
 .wf-box { margin: 0.6rem 0; }
 .wf-box label, .wf-label { display: block; font-weight: 700; margin: 0.3rem 0; }
 .wf-box input { flex: 1 1 12rem; max-width: none; }
 .wf-label { font-size: 0.9rem; margin: 0.2rem 0.2rem 0; }
-#wf-intent:empty, #chat-intent:empty { display: none; }
+#wf-intent:empty, #chat-intent:empty, #byok-msg:empty { display: none; }
+#f-sarvam-key { max-width: 28rem; }
+#byok-badge { white-space: normal; }
 #screen-sim:not(.running) #wf-box { display: none; }
 .dev-feature #wf-box { display: none; }
 /* One input at the code-word step: the code box. The Wispr Flow / type box would be a second, identical box (CR-079). */

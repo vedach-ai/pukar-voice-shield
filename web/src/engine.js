@@ -13,7 +13,7 @@
   const YESNO_STEPS = ['q_arrest', 'q_instruct', 'q_money'];
 
   // ---- answer parsing: one interpreter shared with the speech cleanup (interpret.js) ----
-  const { parseAnswer } = P.interpret;
+  const { parseAnswer, worried } = P.interpret;
   const norm = s => String(s == null ? '' : s).normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ');
 
   // ---- session ----
@@ -31,7 +31,9 @@
 
   const promptKey = st => (st.channel === 'chat' && CHAT_KEY[st.step]) || PROMPT_KEY[st.step];
   // Simpler wording of the current question (CR-028, questions only). Falls back to the normal line.
-  const altKey = st => { const k = promptKey(st); return P.strings.S[k + '_alt'] ? k + '_alt' : k; };
+  // Question 1 is repeated in its OWN words: the simpler line used to drop "arrested" and asked something broader (policy P3, D-3).
+  const SAME_WORDS = ['q_arrest'];
+  const altKey = st => { const k = promptKey(st); return !SAME_WORDS.includes(k) && P.strings.S[k + '_alt'] ? k + '_alt' : k; };
   const say = (st, key, vars, speaker) => ({ type: 'say', key, speaker: speaker || 'pukar', text: t(st.lang, key, vars) });
   const nameVars = st => ({ name: st.name });
   // Family alert (CR-031): one neutral alert on every real call, plus one escalation after question 2.
@@ -71,9 +73,10 @@
     }
     effects.push({ type: 'expect', step: st.step, buttonsOnly: st.buttonsOnly });
   }
-  function onUnclear(st, effects) {
+  function onUnclear(st, effects, heard) {
     st.unclear += 1;
     if (st.unclear === 1) {                       // repeat the question once, in simpler words
+      if (heard && !st.worryAcked && worried(heard)) { st.worryAcked = true; effects.push(say(st, 'ack_worry')); }   // answer the feeling once (CR-099)
       effects.push(say(st, altKey(st)));
       effects.push({ type: 'expect', step: st.step, buttonsOnly: st.buttonsOnly });
     } else {                                       // then stop guessing
@@ -82,9 +85,20 @@
       if (st.hasRecording || st.familyMessage) playFamily(st, effects);
       effects.push(say(st, 'advice_unsure'));
       effects.push(say(st, 'callback'));
-      raiseAlert(st, st.step === 'q_money' ? 'alert_unsure_money' : 'alert_unsure', effects);   // could not judge her answer: tell the family
+      raiseAlert(st, st.step === 'q_money' || st.sentSeen ? 'alert_unsure_money' : 'alert_unsure', effects);   // CR-140: she said she had sent money while q1/q2 was open: the family text says so (no jump, no 1930 to her)   // could not judge her answer: tell the family
       end(st, 'unsure', effects);
     }
+  }
+  // A card, account or Aadhaar number, or an OTP or PIN, said aloud at the details step must never reach the family or the bank. Digits (also
+  // Hindi and Telugu digits) after those words are masked, and any long run of digits is masked. An amount like 50000 or a time like 9:30 stays.
+  const DIGITS = { '०': 0, '१': 1, '२': 2, '३': 3, '४': 4, '५': 5, '६': 6, '७': 7, '८': 8, '९': 9, '౦': 0, '౧': 1, '౨': 2, '౩': 3, '౪': 4, '౫': 5, '౬': 6, '౭': 7, '౮': 8, '౯': 9 };
+  const SECRET_WORD = /(?:otp|pin|cvv|card|aadhaar|aadhar|account|password|ओटीपी|पिन|कार्ड|आधार|खाता|ఓటీపీ|పిన్|కార్డ్|ఆధార్|ఖాతా)/i;
+  function maskSecrets(text) {
+    let s = String(text == null ? '' : text).replace(/[०-९౦-౯]/g, c => String(DIGITS[c]));
+    s = s.replace(/(otp|pin|cvv|card|aadhaar|aadhar|account|password|ओटीपी|पिन|कार्ड|आधार|खाता|ఓటీపీ|పిన్|కార్డ్|ఆధార్|ఖాతా)([^\d]{0,24})((?:\d[\s-]?){3,})/gi, (m, w, gap) => w + gap + '•••');
+    s = s.replace(/(?:\d[\s-]?){9,}/g, '•••');                 // 9 or more digits in a row (cards, accounts, Aadhaar) are never an amount
+    s = s.replace(/(?:\d[ -]){5,}\d/g, '•••');                 // digits read out one by one ("3 8 2 0 1 7")
+    return s;
   }
   function buildSummary(st) {
     return { name: st.name, calledAt: st.startedAt, amount: st.details.amount, time: st.details.time,
@@ -149,6 +163,8 @@
 
   function answerYesNo(st, kind, effects) {
     if (st.step === 'q_arrest') {
+      // A "no" after she has already talked about the scam (a verification, a secret, a payment) is not proof it is safe (policy P1): ask the family.
+      if (kind === 'no' && st.scamSeen) { st.unclear = 1; return onUnclear(st, effects); }
       if (kind === 'no') { effects.push(say(st, 'no_threat')); return end(st, 'no_threat', effects); }
       playFamily(st, effects);
       return enter(st, 'q_instruct', effects);
@@ -206,7 +222,7 @@
         break;
       case 'DETAILS':
         if (st.step === 'details') {
-          const amount = String(ev.amount || '').slice(0, 40), time = String(ev.time || '').slice(0, 40);
+          const amount = maskSecrets(String(ev.amount || '')).slice(0, 40), time = maskSecrets(String(ev.time || '')).slice(0, 40);
           if (!amount && !time) { onNoInput(st, effects); break; }
           st.details = { amount, time, note: '' };
           finishDetails(st, effects);
@@ -221,17 +237,22 @@
         if (!text.trim() || lowConf) { onNoInput(st, effects); break; }
         if (st.step === 'code') { answerCode(st, text, effects); break; }
         if (st.step === 'details') {
-          st.details = { amount: '', time: '', note: text.trim().slice(0, st.config.maxDetailsChars) };
+          st.details = { amount: '', time: '', note: maskSecrets(text.trim()).slice(0, st.config.maxDetailsChars) };
           finishDetails(st, effects); break;
         }
-        const p = parseAnswer(text);
+        const p = parseAnswer(text, { step: st.step });
         if (p.kind === 'lang') {
           st.lang = p.lang;
           effects.push(say(st, promptKey(st)));
           effects.push({ type: 'expect', step: st.step, buttonsOnly: st.buttonsOnly });
         } else if (p.kind === 'yes' || p.kind === 'no') answerYesNo(st, p.kind, effects);
-        else if (p.kind === 'coercion' && st.step !== 'q_money') answerYesNo(st, 'yes', effects);   // describing the scam answers q1 and q2; it says nothing about money sent
-        else onUnclear(st, effects);
+        else if (p.kind === 'coercion' && st.step !== 'q_money') {
+          answerYesNo(st, 'yes', effects);
+          if (p.transfer && st.step === 'q_instruct') answerYesNo(st, 'yes', effects);   // D-28: an authority demanding a transfer is both the arrest talk and the instruction: go to the money question
+        }   // describing the scam answers q1 and q2; it says nothing about money sent
+        else if (p.intent && st.step === 'q_money') {                 // she is about to send money: stop it and tell the family now (CR-100)
+          effects.push(say(st, 'dont_send')); effects.push(say(st, 'callback')); raiseAlert(st, 'alert_intent', effects); end(st, 'intent_to_send', effects);
+        } else { if (p.scam) st.scamSeen = true; if (p.sent) st.sentSeen = true; onUnclear(st, effects, text); }
         break;
       }
     }

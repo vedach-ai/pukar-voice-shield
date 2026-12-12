@@ -9,15 +9,15 @@
   if (typeof require !== 'undefined' && !P.wisprCleanup) require('./wisprCleanup.js');
   const W = () => P.wisprCleanup;
 
-  function fromBox(raw) {
-    const r = W().cleanup(raw, 1);
+  function fromBox(raw, step) {
+    const r = W().cleanup(raw, 1, step);
     // The engine decides (one interpreter), so pass the words, not a guessed yes or no.
     return { text: r.cleanedText || String(raw), intent: r.detectedIntent, shown: String(raw == null ? '' : raw).trim() };
   }
   // Chrome often reports confidence 0 for a final result, meaning "not available"; that must not read as a failed hearing.
-  function fromMic(text, confidence) {
+  function fromMic(text, confidence, step) {
     const conf = confidence > 0 ? confidence : 0.8;
-    const c = W().cleanup(text, conf);
+    const c = W().cleanup(text, conf, step);
     return { text: c.cleanedText, confidence: conf, intent: c.detectedIntent, shown: String(text == null ? '' : text).trim() };
   }
   P.answers = { fromBox, fromMic };
