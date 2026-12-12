@@ -173,7 +173,7 @@ label { display: block; margin-top: 0.8rem; font-weight: 600; }
 @media (max-width: 640px) { .devbox .row { flex-wrap: nowrap; gap: 0.3rem; margin: 0; } .devbox button { flex: 1 1 0; font-size: 0.8rem; min-height: 2.4rem; padding: 0.1rem 0.2rem; } }
 @media (max-width: 640px) { .captions { max-height: 170px; } }
 
-/* CR-033 responsive pass */
+/* responsive pass */
 select { font: inherit; padding: 0.5rem 0.6rem; border: 2px solid var(--line); border-radius: 0.5rem; min-height: 3rem; width: 100%; max-width: 22rem; background: #fff; color: var(--fg); }
 select:focus-visible { outline: 4px solid #0b57d0; outline-offset: 2px; }
 #holdpad .row { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 20rem; gap: 0.4rem; }
@@ -201,7 +201,7 @@ header .bar .langs { min-height: 44px; max-height: 48px; overflow: hidden; align
 header .bar .langs button { min-height: 44px; height: 44px; }
 header .bar .langs button { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
 
-/* CR-035 steps, keypad only for the feature phone, visible warnings */
+/* steps, keypad only for the feature phone, visible warnings */
 .step { font-size: 1.05rem; margin: 1rem 0 0.2rem; padding-top: 0.5rem; border-top: 2px solid #ccc; }
 .warn { color: #b3261e; font-weight: 700; margin: 0.3rem 0; }
 .warn:empty { display: none; }
@@ -216,18 +216,18 @@ header .bar .langs button { display: inline-flex; align-items: center; justify-c
 #screen-sim:not(.running) #keypad { display: none; }
 .dev-feature #btn-mic, .dev-feature #mic-status { display: none; }
 
-/* CR-038 tester notes */
+/* tester notes */
 #fb { max-width: 68rem; margin: 1rem auto; }
 #fb label { display: block; margin-top: 0.8rem; font-size: 1rem; font-weight: 700; }
 #fb textarea { font: inherit; width: 100%; max-width: 40rem; padding: 0.5rem; border: 2px solid var(--line); border-radius: 0.5rem; min-height: 3rem; }
 #fb .row { margin-top: 1rem; }
 #fb-msg { font-size: 1rem; }
 
-/* CR-040 legal footer */
+/* legal footer */
 footer.legal { max-width: 68rem; margin: 1rem auto; padding: 0.5rem 1rem; font-size: 1rem; }
 footer.legal a { display: inline-block; padding: 0.5rem 0.2rem; color: #0b57d0; }
 
-/* CR-041 compact top bar, minimize, tab heroes */
+/* compact top bar, minimize, tab heroes */
 header .bar { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
 header h1 { margin: 0.2rem 0.4rem 0.2rem 0; font-size: 1.3rem; }
 header .bar .langs { margin: 0; gap: 0.3rem; flex-wrap: nowrap; }
@@ -255,7 +255,7 @@ header.min { padding-bottom: 0.1rem; }
   .hero h2 { font-size: 1.1rem; } .hero p { font-size: 16px; }
 }
 
-/* CR-041 phone layout: row 1 title and bar buttons, row 2 languages, row 3 tabs; nothing wraps inside a button */
+/* phone layout: row 1 title and bar buttons, row 2 languages, row 3 tabs; nothing wraps inside a button */
 header button { white-space: nowrap; }
 @media (max-width: 640px) {
   header .bar { display: grid; grid-template-columns: 1fr auto auto; gap: 0.3rem; align-items: center; }
@@ -285,7 +285,7 @@ header.min .bar .langs, header.min .bar #btn-info { display: none; }
 .never-badge { border: 2px solid #17692f; color: #17692f; }
 .bank-flag a { display: inline-block; margin-top: 0.5rem; color: #0b57d0; font-weight: 700; }
 
-/* CR-045: present one primary path; retain supporting controls on demand. */
+/* present one primary path; retain supporting controls on demand. */
 .setup-primary { max-width: 28rem; }
 .optional-panel { margin: 0.65rem 0; border: 1px solid #a6a6a6; border-radius: 0.5rem; background: #fff; }
 .optional-panel > summary { cursor: pointer; padding: 0.45rem 0.7rem; font-weight: 700; }
@@ -321,7 +321,7 @@ header .demo-nav button { flex: 0 0 auto; }
 .text-action { min-height: 2.6rem; padding: 0.2rem 0.5rem; border: 0; background: transparent; color: #0b57d0; text-decoration: underline; font-size: 0.9rem; }
 .home-who { margin: 0.8rem auto 0; max-width: 30rem; font-size: 0.85rem; color: #444; }
 /* While a call runs, hide only the choices made BEFORE the call (phone type, hold-to-call, other phone, hang-up cue).
-   The two panels used DURING a call (test helpers, Wispr Flow cleanup presets) stay: hiding them made them unusable (CR-077). */
+   The two panels used DURING a call (test helpers, Wispr Flow cleanup presets) stay: hiding them made them unusable. */
 #screen-sim.running .demo-only:not(.demo-during) { display: none; }
 #screen-sim.running .step:first-child { display: none; }
 @media (max-width: 640px) {
@@ -335,17 +335,15 @@ header .demo-nav button { flex: 0 0 auto; }
   .home-explain { font-size: 1rem; }
 }
 
-/* Optional Sarvam AI BYOK panel and Wispr Flow dictation boxes */
+/* Wispr Flow dictation boxes */
 .wf-box { margin: 0.6rem 0; }
 .wf-box label, .wf-label { display: block; font-weight: 700; margin: 0.3rem 0; }
 .wf-box input { flex: 1 1 12rem; max-width: none; }
 .wf-label { font-size: 0.9rem; margin: 0.2rem 0.2rem 0; }
-#wf-intent:empty, #chat-intent:empty, #byok-msg:empty { display: none; }
-#f-sarvam-key { max-width: 28rem; }
-#byok-badge { white-space: normal; }
+#wf-intent:empty, #chat-intent:empty { display: none; }
 #screen-sim:not(.running) #wf-box { display: none; }
 .dev-feature #wf-box { display: none; }
-/* One input at the code-word step: the code box. The Wispr Flow / type box would be a second, identical box (CR-079). */
+/* One input at the code-word step: the code box. The Wispr Flow / type box would be a second, identical box. */
 #screen-sim.step-code #wf-box { display: none; }
 .code-label { flex-basis: 100%; font-weight: 600; }
 .home-from { margin: 10px 0; }

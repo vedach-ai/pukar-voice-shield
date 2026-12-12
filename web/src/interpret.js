@@ -7,7 +7,7 @@
 //   4. a clear yes or no word is the answer, but only when the sentence is about THIS question (see below)
 //   5. a statement about the scam ("the police called me", "वीडियो पर रहने को कहा") is a coercion signal, not a yes or no
 //   6. anything else is unclear. Nothing is ever guessed.
-// When a yes or a no counts (validation 11 Dec 2026, policy P1/P2 in tests/POLICY.md). A short, plain answer is taken at its word.
+// When a yes or a no counts. A short, plain answer is taken at its word.
 // A longer sentence is taken as an answer only when it is about the question; otherwise it is "unclear" and Pukar asks again:
 //   - a NO next to scam words ("No, they are only verifying my Aadhaar"), or next to "I was told to say no", is never "no threat";
 //   - at the money question a NO next to words about paying or transferring is not "no money sent" unless she also says "not";
@@ -32,7 +32,7 @@
     'पता नहीं', 'पता नही', 'नहीं पता', 'नही पता', 'मालूम नहीं', 'मालूम नही', 'नहीं मालूम', 'पक्का नहीं', 'पक्का नही', 'समझ नहीं', 'समझ नही', 'याद नहीं', 'शायद',
     'pata nahi', 'pata nahin', 'pata nai', 'nahi pata', 'nahin pata', 'nai pata', 'malum nahi', 'maloom nahi', 'pakka nahi', 'samajh nahi', 'shayad',
     'తెలియదు', 'తెలియదండి', 'తెలీదు', 'తెలీదండి', 'తెలియట్లేదు', 'ఏమో', 'అర్థం కాలేదు', 'గుర్తు లేదు', 'గుర్తులేదు', 'pata ledu', 'teliyadu', 'telidu', 'emo',
-    // Round 1 gate 2 (CR-139): romanised Telugu "don't know / don't remember / I think not", Hindi "cannot tell"
+    // Round 1 gate 2: romanised Telugu "don't know / don't remember / I think not", Hindi "cannot tell"
     'teliyaledu', 'teliyaleedu', 'gurtu ledu', 'gurthu ledu', 'gurtuledu', 'anukuntaa', 'anukuntanu', 'anukuntunnanu', 'nahi bata sakti', 'nahi bata sakta', 'nahin bata sakti', 'nahin bata sakta', 'bata nahi sakti', 'bata nahi sakta'
   ];
   const strip = s => s.replace(/[​‌‍⁠﻿]/g, '');
@@ -44,21 +44,21 @@
     + '|' + strip('पुलिस|सीबीआई|गिरफ़्तार|गिरफ्तार|वीडियो|पैसे|पैसा|ओटीपी|आधार|इंस्टॉल|इंस्टाल|ऐप(?!ल)|जाँच|जांच|वेरिफ|ट्रांसफ़र|ट्रांसफर|पे नहीं|जुर्माना|ఓటీపీ|పోలీస్|పోలీసు|పోలీసులు|సీబీఐ|అరెస్ట్|అరెస్టు|వీడియో|డబ్బు|ఆధార్|ఇన్‌స్టాల్|ఇన్స్టాల్|యాప్|వెరిఫై|ట్రాన్స్‌ఫర్|ట్రాన్స్ఫర్|జరిమానా'), 'iu');
   // Question 1 is about the police or an arrest: only these words make a long "yes" an answer to it.
   const ARREST = new RegExp(LAT('cbi|police|arrest(?:ed)?|digital arrest|money laundering|officer|inspector|customs|court|warrant') + '|' + strip('पुलिस|सीबीआई|गिरफ़्तार|गिरफ्तार|अधिकारी|कोर्ट|పోలీస్|పోలీసు|పోలీసులు|సీబీఐ|అరెస్ట్|అరెస్టు|అధికారి'), 'iu');
-  // She says she is frightened or alone (CR-099): Pukar answers the feeling once, then asks again.
+  // She says she is frightened or alone: Pukar answers the feeling once, then asks again.
   const WORRY = new RegExp(LAT("scared|afraid|frightened|worried|worry|nervous|panic|panicking|shaking|fear|lonely|alone|miss my|help me|what should i do|ghabra\\w*|dar lag\\w*|darr\\w*|akeli|akela")
     + '|' + strip('डर|घबरा|चिंता|अकेली|अकेला|परेशान|मदद|భయం|భయంగా|కంగారు|ఆందోళన|ఒంటరి|సహాయం'), 'iu');
-  // Question 3: she says she is ABOUT to send money (CR-100). Past tense, a refusal, or a plain no is not intent.
+  // Question 3: she says she is ABOUT to send money. Past tense, a refusal, or a plain no is not intent.
   const INTENT = new RegExp(LAT("(?:will|going to|about to|have to|must|need to|want to|gonna) (?:send|pay|transfer|give|deposit)|send it (?:tomorrow|later|tonight|today)|pay it (?:tomorrow|later|tonight)|not yet,? but|bhejunga|bhejungi|bhej dunga|bhej dungi|kal bhej\\w*|baad mein bhej\\w*|bhejna hai|dena hai|pampistanu|pamputanu|repu pamp\\w*|pampali")
     + '|' + strip('भेजूँगा|भेजूंगा|भेजूँगी|भेजूंगी|भेज दूँगा|भेज दूंगा|भेज दूँगी|भेज दूंगी|भेजने वाला|भेजने वाली|भेजने जा|कल भेज|बाद में भेज|भेजना है|देना है|పంపిస్తాను|పంపుతాను|రేపు పంపు|పంపాలి|పంపబోతున్న'), 'iu');
   const PASTSEND = new RegExp(LAT('sent|paid|gave|transferred|already|yesterday|did not|didnt|will not|wont|never|not going to|bheja|bhej diya|diya|pampanu|pampaanu') + '|' + strip('भेज दिया|भेज दिए|भेजा|दिया|दे दिया|पంపాను|పంపేశాను|ఇచ్చాను|నిన్న'), 'iu');
-  // The scammer's own script: secrecy and "do not hang up" (D-20, D-21). A bare word like "secret" is not enough.
+  // The scammer's own script: secrecy and "do not hang up". A bare word like "secret" is not enough.
   const SCRIPT = new RegExp(LAT('not to tell|not tell|never tell|do not tell|dont tell|tell no one|tell nobody|tell anyone|keep (?:it |this )?(?:a )?secret|do not hang up|dont hang up|do not disconnect|dont disconnect|stay on camera|stay on video|stay on the (?:call|line)|stay on call|phone mat kaat\\w*|call mat kaat\\w*')
     + '|' + strip('किसी को मत|मत बताना|न बताना|फोन मत काट|फ़ोन मत काट|कॉल मत काट|కాల్ కట్ చేయ|ఫోన్ కట్ చేయ|ఎవరికీ చెప్పొద్దు|ఎవరికీ చెప్పవద్దు|ఎవరికీ చెప్పకూడదు|చెప్పొద్దన్నారు'), 'iu');
   const FAMILY = new RegExp(LAT('son|daughter|brother|sister|wife|husband|mother|father|mom|dad|beta|beti|bete|pati|patni|bahu|papa|mummy|grandson|granddaughter|nephew|niece|pota|poti|amma|nanna|koduku|abbayi|manavadu|manavaralu') + '|' + strip('बेटा|बेटे|बेटी|भाई|बहन|पति|पत्नी|बहू|पोता|पोती|नाती|नातिन|मम्मी|पापा|కొడుకు|కూతురు|అన్నయ్య|తమ్ముడు|అక్కయ్య|చెల్లి|అబ్బాయి|మనవడు|మనవడి|మనవరాలు|అమ్మాయి|భర్త|భార్య'), 'iu');
   // A third party in the sentence (an officer, "he", "they", a caller) means the family word is not the whole story: "he told me not to tell my son".
   const OUTSIDER = new RegExp(LAT('officer|police|cbi|inspector|man|someone|caller|they|he|customs|bank|courier|stranger|person|people|fraud|scammer') + '|' + strip('पुलिस|सीबीआई|अधिकारी|आदमी|कोई|उन्होंने|उसने|वो|అతను|వాళ్ళు|వాళ్లు|పోలీసు|పోలీసులు|అధికారి|ఎవరో'), 'iu');
   const familyOnly = n => FAMILY.test(n) && !OUTSIDER.test(n);
-  // Question 1 is "scaring you or asking for money?": a yes that says he is asking for money answers it (D-19).
+  // Question 1 is "scaring you or asking for money?": a yes that says he is asking for money answers it.
   const ASKWORD = new RegExp(LAT('asks|asking|demand(?:s|ing|ed)?|wants|maang\\w*|mang\\w*') + '|' + strip('मांग|माँग|మాంగ|అడుగ|అడిగ'), 'iu');
   const MONEYWORD = new RegExp(LAT('money|cash|rupees|paisa|paise') + '|' + strip('पैसे|पैसा|रुपये|रुपए|డబ్బు|రూపాయ'), 'iu');
   // A joke or a pet is not a threat: "my cat is under arrest", "ha ha ha". Laughter and pets make a sentence unclear, never a scam statement.
@@ -66,13 +66,13 @@
   // Told to answer in a certain way: the "no" is not hers.
   const COACHED = new RegExp(LAT('told to say|asked me to say|said to say|say no|dont tell|do not tell|not to tell|tell no one|tell anyone|secret|kaha tha|bolna nahi|bolna hai|cheppoddu|cheppamannaru|cheppakoodadu|cheppakudadu|cheppoddannaru|send help|they are (?:right )?(?:here|next to me|beside me|near me|listening)|someone is (?:here|listening)|pakkane unnaru|pakkana unnaru|paas mein hai\\w*|yahin (?:hai|hain)|bolne ko mana|mana hai|mana kiya|mana kar\\w*')
     + '|' + strip('बोलना है|कहा था|मना किया|किसी को मत|नहीं बोलना|पास में हैं|यहीं हैं|చెప్పమన్నారు|చెప్పొద్దు|చెప్పకూడదు|చెప్పద్దన్నారు|చెప్పొద్దన్నారు|పక్కనే ఉన్నారు'), 'iu');
-  // Round 1 gate 2 (CR-139). Romanised Hindi/Telugu words about money, asking, sending: a "no" next to them is never "no threat" at question 1
+  // Round 1 gate 2. Romanised Hindi/Telugu words about money, asking, sending: a "no" next to them is never "no threat" at question 1
   // and never a plain "no" at question 2. (Used only on the no-branch; the coercion/yes readings keep the older SCAM list.)
   const ROMSCAM = new RegExp(LAT('paise|paisa|paisay|rupaye|rupay|bheje|bheja|bhejo|bhej|bhejna|maang\\w*|mange|manga|mangi|mangta|mangte|dabbu|dabbulu|pamp\\w*|adig\\w*|adugu\\w*|account number'), 'iu');
   // A "told to ..." frame in romanised Hindi/Telugu or native script: "no, but they said / told me to ...".
   const TOLD = new RegExp(LAT('bola hai|bola tha|bole hain|boli hai|kaha hai|kaha tha|keh rahe|bol rahe|kehte hain|annaru|annadu|annarandi|cheppar\\w*|cheppamann\\w*')
     + '|' + strip('कहा है|कहा था|बोला है|बोला था|बोले हैं|कह रहे|बोल रहे|అన్నారు|అన్నాడు|చెప్పారు|చెప్పమన్నారు|అడిగారు'), 'iu');
-  // CR-141 (Round 1 gate 2, class C). install / download / link / app / video alone are everyday words: they count as a scam statement only
+  // (Round 1 gate 2, class C). install / download / link / app / video alone are everyday words: they count as a scam statement only
   // when the sentence also has an instruction frame ("told me to", "stay", "karo", "cheyamannaru" ...). WEAK words are cut out before asking
   // whether any STRONG scam word remains. SELF: "I did it myself" is not an instruction.
   const WEAK = new RegExp(LAT('install(?:ed)?|download(?:ed)?|link|apps?') + '|' + strip('वीडियो|इंस्टॉल|इंस्टाल|ऐप(?!ल)|వీడియో|ఇన్‌స్టాల్|ఇన్స్టాల్|యాప్'), 'giu');
@@ -92,7 +92,7 @@
   const NO_NOUN_AFTER = new Set(['choice', 'option', 'way', 'time', 'use', 'reason', 'doubt', 'problem', 'worries', 'balance']);
 
 
-  // Digital arrest is a demand for MONEY from someone who claims authority (D-28). One rule, three parts that must all be present, in order:
+  // Digital arrest is a demand for MONEY from someone who claims authority. One rule, three parts that must all be present, in order:
   // WHO (an authority or "he/they") + DEMAND ("asked me to", "bola", "cheyamannaru") + MOVE (transfer, send, pay, safe account, fine, bail ...),
   // with some sign of authority in the sentence, and no negation ("told me NOT to"). A family member is not an authority.
   const T_SUBJ = LAT('police|cbi|officer|inspector|constable|official|agent|he|she|they|caller|man|someone|sir|madam|customs|court|judge|bank|cyber ?crime|ncb|trai|rbi|enforcement directorate|income tax|fedex|courier')
@@ -106,7 +106,28 @@
   const TRANSFER = new RegExp('(?:' + T_SUBJ + ')' + GAP + '(?:(?:' + T_DEMAND + ')' + GAP + '(?:' + T_MOVE + ')|(?:' + T_MOVE + ')' + GAP + '(?:' + T_DEMAND + '))', 'iu');
   const transferDemand = (norm, toks) => !toks.some(x => NEGATORS.has(x)) && !JOKE.test(norm) && T_AUTH.test(norm) && TRANSFER.test(norm);
 
-  // CR-140 (Round 1 gate 2, class B): a first-person, past-tense "I sent / paid / bhej diya / pampesanu" that is not negated. "Dabbu ledu, anta pampesanu"
+  // the roles table. WHO asks (authority / stranger / known person or family)
+  // x WANT (money, pay, install, video, secrecy) x PRESSURE (threat, arrest, deadline with a demand). Money alone is never a threat statement.
+  const MONEYSTRIP = new RegExp(MONEYWORD.source + '|' + LAT('pay|payment|paying|transfer\\w*|rtgs|upi|fd|deposit\\w*|send|sending|sent') + '|' + strip('ट्रांसफ़र|ट्रांसफर|भेज\\S*|जमा|ట్రాన్స్ఫర్|పంప\\S*'), 'giu');
+  const KNOWNW = new RegExp(LAT('neighbou?rs?|shopkeeper|shop ?owner|shop|electrician|plumber|maid|servant|driver|landlord|landlady|tenant|temple|priest|friend|relative|cousin|milkman|watchman|tailor|mechanic|carpenter|gardener|cook|gas agency|gas man|vegetable (?:vendor|seller)|school|teacher')
+    + '|' + strip('पड़ोसी|पड़ोसन|दुकानवाला|दुकानवाले|दुकानदार|इलेक्ट्रीशियन|नौकर|नौकरानी|मकान मालिक|मंदिर|पुजारी|दोस्त|रिश्तेदार|दूधवाला|दूधवाले|పక్కింటి|పక్కింట|పని వాళ్ళు|పనివాళ్ళు|పనిమనిషి|దుకాణ|ఇంటి యజమాని|గుడిలో|గుడి|స్నేహితుడు|బంధువు'), 'iu');
+  const ORDINARYW = new RegExp(LAT('emi|loan|bill|rent|fees?|donation|groceries|grocery|repair|salary|wages|milk|recharge|premium|tuition|installment|instalment|festival|borrow(?:ed)?|lend|lent|owe|owed|pay(?:ing)? (?:him |her |them )?back|repay\\w*|advance|blouse')
+    + '|' + strip('उधार|किराया|बिल|फीस|किस्त|वेतन|तनख्वाह|चंदा|वापस|महीने के|అప్పు|జీతం|అద్దె|బిల్లు|ఫీజు|చందా|తిరిగి'), 'iu');
+  const THREATW = new RegExp(LAT('or else|otherwise|will be (?:arrested|blocked|frozen|seized|cancelled|jailed|sent to jail)|jail|legal action|case (?:against|registered)|a fine|fine of|penalty|account (?:will be )?(?:blocked|frozen)|seiz\\w*|suspend\\w*|confiscat\\w*|last chance|warrant')
+    + '|' + strip('वरना|वर्ना|नहीं तो|जुर्माना|जेल|बंद हो जाएगा|ब्लॉक|జరిమానా|జైలు|లేకపోతే|లేదంటే|బ్లాక్ అవుతుంది|అరెస్ట్ చేస్తా'), 'iu');
+  const DEADLINEW = new RegExp(LAT('immediately|urgent(?:ly)?|right now|now|today itself|within \\d+ (?:hours?|minutes?)|deadline') + '|' + strip('तुरंत|फौरन|फ़ौरन|अभी|వెంటనే|ఇప్పుడే'), 'iu');
+  const DEMANDF = new RegExp(T_DEMAND, 'iu');
+  const AUTHW = new RegExp(ARREST.source + '|' + T_AUTH.source, 'iu');
+  const strongNoMoney = norm => { const ns = norm.replace(MONEYSTRIP, ' '); return SCAM.test(ns) && (SCAM.test(ns.replace(WEAK, ' ')) || FRAME.test(norm)); };
+  const pressure = norm => THREATW.test(norm) || (DEADLINEW.test(norm) && DEMANDF.test(norm));
+  // A known person or an ordinary payment asking for money, with no authority, threat or other scam word: not a threat (R5, R6, R7).
+  const MONEYISH = new RegExp(MONEYWORD.source + '|' + LAT('pay|payment|paying|transfer\\w*|send|sending|sent|fee|fees|rent|bill|emi|loan|donation|salary|advance') + '|' + strip('भेज|पैसे|జీతం|అద్దె|డబ్బు|కట్ట'), 'iu');
+  const benignMoney = norm => MONEYISH.test(norm) && (KNOWNW.test(norm) || ORDINARYW.test(norm)) && !AUTHW.test(norm) && !THREATW.test(norm) && !SCRIPT.test(norm) && !strongNoMoney(norm);
+  // Evidence of coercion beyond a bare money word (R1, R2, R3). Question 2 also accepts an unnamed demander telling her to pay (R15).
+  const evidence = norm => AUTHW.test(norm) || SCRIPT.test(norm) || strongNoMoney(norm) || pressure(norm);
+  const q2Evidence = norm => evidence(norm) || (MONEYISH.test(norm) && DEMANDF.test(norm) && !benignMoney(norm) && !familyOnly(norm));
+
+  // (Round 1 gate 2, class B): a first-person, past-tense "I sent / paid / bhej diya / pampesanu" that is not negated. "Dabbu ledu, anta pampesanu"
   // (no money left, I sent it all) is a sent statement: "ledu" there belongs to the noun, not the verb. A negator counts only when it sits next to the verb
   // (Hindi/Telugu: one word either side; English: up to three words before, one after), so "maine paise nahi bheje" and "pampaledu" are NOT sent.
   const SENT_ONE = new Set(['sent', 'paid', 'transferred', 'deposited', 'bheja', 'bheje', 'pampesanu', 'pampesaanu', 'pampanu', 'pampaanu', 'pampinchanu', 'ichchanu', 'ichanu', 'भेजा', 'भेजे', 'పంపాను', 'పంపేశాను', 'పంపేసాను', 'ఇచ్చాను']);
@@ -156,26 +177,26 @@
   // kind: empty | lang | yes | no | coercion | unclear   (plus `hedge: true`, `conflict: true` or `offtopic: true` on unclear)
   function parseAnswer(text, ctx) {
     const r = parseInner(text, ctx);
-    if (r.kind === 'unclear' && ctx && (ctx.step === 'q_arrest' || ctx.step === 'q_instruct') && sentClean(tokens(text), text)) { r.sent = true; r.scam = true; }
+    if (ctx && (ctx.step === 'q_arrest' || ctx.step === 'q_instruct') && sentClean(tokens(text), text)) { r.sent = true; if (r.kind === 'unclear') r.scam = true; }   // money said as sent at q1/q2 is remembered whatever the reading
     return r;
   }
   function parseInner(text, ctx) {
     const moneyStep = !!(ctx && ctx.step === 'q_money'), arrestStep = !!(ctx && ctx.step === 'q_arrest');
     const instructStep = !!(ctx && ctx.step === 'q_instruct');
     const rawToks = tokens(text);
-    const toks = rawToks.filter((x, i) => !(i > 0 && x === rawToks[i - 1] && !HA.includes(x) && !/^(?:ha){2,}$/.test(x) && (YES.has(x) || NO.has(x))));   // "yes yes yes" is one yes (D-22)
+    const toks = rawToks.filter((x, i) => !(i > 0 && x === rawToks[i - 1] && !HA.includes(x) && !/^(?:ha){2,}$/.test(x) && (YES.has(x) || NO.has(x))));   // "yes yes yes" is one yes
     let noRun = 0, run = 0; rawToks.forEach((x, i) => { run = NO.has(x) && i > 0 && x === rawToks[i - 1] ? run + 1 : 1; if (NO.has(x)) noRun = Math.max(noRun, run); });
     if (!toks.length) return { kind: 'empty' };
     if (toks.length <= 3) for (const [lang, words] of Object.entries(LANG_WORDS)) if (toks.some(x => words.includes(x)) && (toks.length === 1 || !toks.some(x => YES.has(x) || NO.has(x)))) return { kind: 'lang', lang };
-    if (instructStep && toks.filter(x => x === 'न' || x === 'ना').length >= 2 && toks.length <= 8 && !COACHED.test(normalise(text)) && !SCRIPT.test(normalise(text))) return { kind: 'no' };   // CR-141: "neither X nor Y"
-    if (!moneyStep && toks.length >= 5 && transferDemand(normalise(text), rawToks)) return { kind: 'coercion', transfer: true };   // D-28: a demand to move money, from an authority, beats a leading "no"
+    if (instructStep && toks.filter(x => x === 'न' || x === 'ना').length >= 2 && toks.length <= 8 && !COACHED.test(normalise(text)) && !SCRIPT.test(normalise(text))) return { kind: 'no' };   // "neither X nor Y"
+    if (!moneyStep && toks.length >= 5 && transferDemand(normalise(text), rawToks)) return { kind: 'coercion', transfer: true };   // a demand to move money, from an authority, beats a leading "no"
     if (hasHedge(toks)) return { kind: 'unclear', hedge: true };
     const aw = answerWords(toks);
     const alone = aw.length === 1;
     const y = aw.filter(x => YES.has(x) || (alone && YES_NUM.includes(x))).length;
     const n = aw.filter(x => NO.has(x) || (alone && NO_NUM.includes(x))).length;
     if (moneyStep) { const nn = normalise(text); if (INTENT.test(nn) && !PASTSEND.test(nn)) return { kind: 'unclear', intent: true, scam: true }; }
-    // CR-140: "I sent it": at question 3 a yes. At questions 1 and 2 it changes nothing about the question order (founder, 12 Dec 2026): the reading stays as it was,
+    // "I sent it": at question 3 a yes. At questions 1 and 2 it changes nothing about the question order: the reading stays as it was,
     // and only an UNCLEAR reading is marked `sent` so that, if the call ends unsure, the family gets the money variant of the alert.
     if (moneyStep && sentClean(toks, text)) return { kind: 'yes' };
     if (y && n) return { kind: 'unclear', conflict: true };
@@ -183,17 +204,19 @@
     const scamAny = SCAM.test(norm), scam = scamAny, scamEff = scamAny && (SCAM.test(norm.replace(WEAK, ' ')) || FRAME.test(norm)), coached = COACHED.test(norm), money = MONEY.test(norm), partial = PARTIAL.test(norm), neg = toks.some(x => NEGATORS.has(x) || isNegVerb(x));
     const off = { kind: 'unclear', offtopic: true, scam: scam || coached };   // scam: she was talking about the scam, even if not answering
     if (y) {
+      if (instructStep && len > 1 && benignMoney(norm) && !evidence(norm)) return { kind: 'unclear', offtopic: true, scam: true };   // a known person or an ordinary payment is not evidence, even in a short sentence
       if (len <= (moneyStep ? 3 : 5)) return { kind: 'yes' };
-      if (!moneyStep && (SELF.test(norm) || JOKE.test(norm))) return { kind: 'unclear', offtopic: true };   // CR-141: a joke or "I did it myself" is not an instruction                          // a short, plain "yes" (and "yes they did", "yes I think so")
-      if (moneyStep ? (money && !neg && len <= 14 && !familyOnly(norm)) : (arrestStep ? (ARREST.test(norm) || SCRIPT.test(norm) || (ASKWORD.test(norm) && MONEYWORD.test(norm) && !familyOnly(norm))) : ((scamEff && !familyOnly(norm)) || SCRIPT.test(norm)))) return { kind: 'yes' };        // a longer yes that is about this question
+      if (!moneyStep && (SELF.test(norm) || JOKE.test(norm))) return { kind: 'unclear', offtopic: true };   // a joke or "I did it myself" is not an instruction                          // a short, plain "yes" (and "yes they did", "yes I think so")
+      if (moneyStep ? (money && !neg && len <= 14 && !familyOnly(norm)) : (arrestStep ? (ARREST.test(norm) || SCRIPT.test(norm) || (ASKWORD.test(norm) && MONEYWORD.test(norm) && !familyOnly(norm) && !benignMoney(norm))) : ((scamEff && !familyOnly(norm) && (!instructStep || q2Evidence(norm))) || SCRIPT.test(norm)))) return { kind: 'yes' };        // a longer yes that is about this question
       return off;
     }
     if (n) {
       if (arrestStep && noRun >= 3) return { kind: 'unclear', repeated: true };
-      if (arrestStep && len > 2 && familyOnly(norm)) return off;   // "my son does not call me" is a lonely sentence, not "no threat" (G1)  
+      if (arrestStep && len > 2 && familyOnly(norm)) return off;   // "my son does not call me" is a lonely sentence, not "no threat" (G1)
       if (coached) return off;                                                          // "I was told to say no": not her answer
-      // CR-139: a "no" beside money words, a plea, or "they told me to ..." is not an answer to the question (A-057, A-059, B-087, B-094, B-145, B-139, C-060).
+      // a "no" beside money words, a plea, or "they told me to ..." is not an answer to the question (A-057, A-059, B-087, B-094, B-145, B-139, C-060).
       if (arrestStep && (ROMSCAM.test(norm) || WORRY.test(norm))) return { kind: 'unclear', offtopic: true, scam: true };
+      if (arrestStep && sentClean(NO.has(toks[0]) ? toks.slice(1) : toks, text)) return { kind: 'unclear', offtopic: true, scam: true };   // (the answer word itself is not a negator of the verb): "No, but I transferred 20000 rupees" is a money-sent statement, never "no threat"
       if (instructStep && !familyOnly(norm) && (ROMSCAM.test(norm) || (len >= 4 && TOLD.test(norm)))) return { kind: 'unclear', offtopic: true, scam: true };
       if (moneyStep) {
         if (!money) return len <= 8 ? { kind: 'no' } : off;
@@ -208,7 +231,11 @@
     // Reading out a number ("my OTP is 482913", "4 8 1 9 2 7") is not describing a threat, and must never be read as a yes at question 1.
     if (scam && arrestStep && toks.filter(x => /^\d+$/.test(x)).join('').length >= 4) return off;
     if (SCRIPT.test(norm) && !moneyStep) return { kind: 'coercion' };
-    if (scamEff && !neg && !coached && !familyOnly(norm)) return { kind: 'coercion' };   // a family member in the sentence: ask again, then tell the family
+    if (AUTHW.test(norm) && THREATW.test(norm) && !coached && !familyOnly(norm) && !moneyStep) return { kind: 'coercion' };   // authority + threat is a threat even inside "if I do not pay"
+    if (scamEff && !neg && !coached && !familyOnly(norm)) {
+      if ((arrestStep && !evidence(norm)) || (instructStep && !q2Evidence(norm))) return { kind: 'unclear', offtopic: true, scam: true };   // money alone is not a threat: ask again
+      return { kind: 'coercion' };
+    }   // a family member in the sentence: ask again, then tell the family
     return { kind: 'unclear' };
   }
   const worried = text => { const n = normalise(text); return WORRY.test(n) && !JOKE.test(n); };

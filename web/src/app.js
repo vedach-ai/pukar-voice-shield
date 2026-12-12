@@ -31,7 +31,7 @@
     if (P.chat) P.chat.refresh();
   }
   // A status line that is set by a translation key. It is re-translated on a language switch, so it can never keep
-  // the old language (CR-078). note(id, null) clears it.
+  // the old language. note(id, null) clears it.
   function note(id, key) {
     const e = $(id); if (!e) return;
     if (key) { e.dataset.note = key; e.textContent = t(app.lang, key); } else { delete e.dataset.note; e.textContent = ''; }
@@ -114,7 +114,7 @@
     if (sample) {
       $('f-name').value = sample === 'hyderabad' ? 'Savitri' : 'Lakshmi';
       $('f-code').value = 'mango'; $('f-phone').value = '+91 90000 00000'; $('f-pin').value = '4721';
-      $('f-senior-phone').value = sample === 'hyderabad' ? '+91 98480 12345' : '';
+      $('f-senior-phone').value = sample === 'hyderabad' ? '+91 90000 00001' : '';
       $('f-email').value = sample === 'hyderabad' ? 'family.demo@example.test' : '';
       $('f-bank-name').value = sample === 'hyderabad' ? 'Hyderabad Demo Branch / RM' : '';
       $('f-bank-phone').value = sample === 'hyderabad' ? '+91 40000 00000' : '';
@@ -220,7 +220,7 @@
     const result = P.wisprCleanup.cleanup(rawText, confidence, app.session.step);
     showWispr(result);
     // A sample sentence is her answer only at a yes or no question. At the code word or the details it is shown, never sent:
-    // it would count as a wrong code word (CR-079).
+    // it would count as a wrong code word.
     if (!E.YESNO_STEPS.includes(app.session.step)) { note('wispr-msg', 'ui_wispr_notsent'); return; }
     note('wispr-msg', null);
     // Same single route as the Mic and the box (answers.js): the engine decides, so a scam sentence at the money question is unclear.
@@ -278,7 +278,7 @@
   }
   function setIdle(ended) {
     setRunning(false); micOff(); updateMicStatus();
-    const announce = ended && !app.endedShown; if (ended) app.endedShown = true;   // once per call, not once per later press (CR-078)
+    const announce = ended && !app.endedShown; if (ended) app.endedShown = true;   // once per call, not once per later press
     if (app.view === 'chat') { codeHint(null); P.chat.setIdle(announce); return; }
     $('btn-yes').disabled = true; $('btn-no').disabled = true; $('btn-mic').disabled = true;
     $('code-row').hidden = true; $('details-row').hidden = true; $('screen-sim').classList.remove('step-code'); codeHint(null);
@@ -353,7 +353,7 @@
 
   // True while a newer press is waiting: speech is skipped (captions, alerts and the summary are not).
   const hurry = () => app.pending > 0;
-  // No voice for this language: give each caption a reading pause so the transcript does not flash past (CR-042).
+  // No voice for this language: give each caption a reading pause so the transcript does not flash past.
   async function readPause(text) {
     if (!app.speech.noVoice || hurry()) return;
     const end = Date.now() + Math.min(3500, 700 + String(text).length * 35);
@@ -409,7 +409,7 @@
   }
 
   // A tap, key or typed answer that arrives before the current yes/no question has started to be spoken (for example a shaky double tap while
-  // the family message is still playing), must never answer that question unheard: it is ignored (policy P2, D-10).
+  // the family message is still playing), must never answer that question unheard: it is ignored.
   function unheard(ev) {
     if (ev.type !== 'ANSWER' || app.view !== 'call' || !app.session || app.session.ended || !E.YESNO_STEPS.includes(app.session.step) || app.session.step === 'q_arrest') return false;   // question 1 comes right after pressing Call: never drop it
     return !String(app.askedKey || '').startsWith(app.session.step);
@@ -423,9 +423,9 @@
     if (ev.type === 'ANSWER' && app.session && !app.session.ended) {
       if (app.view === 'chat') P.chat.userBubble(ev);
       else if (E.YESNO_STEPS.includes(app.session.step)) { const sh = answerShown(ev); if (sh) caption(sh, 'senior'); }
-      else if (app.session.step === 'code' && ev.source !== 'button' && String(ev.text || '').trim()) caption('••••', 'senior');   // she sees her code word was received; the word itself is never shown (CR-081)
+      else if (app.session.step === 'code' && ev.source !== 'button' && String(ev.text || '').trim()) caption('••••', 'senior');   // she sees her code word was received; the word itself is never shown
     }
-    const sessAtCall = app.session;   // a START queued for an older session must not fire on a newer one (CR-042)
+    const sessAtCall = app.session;   // a START queued for an older session must not fire on a newer one
     // A press interrupts speech at once; it does not wait for Pukar to finish talking.
     if (ev.type !== 'START') { app.listenGen += 1; micOff(); updateMicStatus(); app.speech.stop(); stopAudio(); }
     app.chain = app.chain.then(async () => {
@@ -437,7 +437,7 @@
       const { state, effects } = E.dispatch(app.session, ev);
       app.session = state;
       // The answer buttons work as soon as a yes/no question is the current step, not only after Pukar has finished
-      // speaking it. A real Hindi or Telugu voice takes 10 to 20 seconds, and disabled buttons felt dead (CR-034, CR-064).
+      // speaking it. A real Hindi or Telugu voice takes 10 to 20 seconds, and disabled buttons felt dead.
       if (app.view === 'call' && !state.ended && E.YESNO_STEPS.includes(state.step)) { $('btn-yes').disabled = false; $('btn-no').disabled = false; }
       if (state.lang !== app.lang) setLang(state.lang, true);
       await carryOut(effects, myGen);
@@ -545,7 +545,7 @@
     startCall(practice, view);
   }
 
-  // Page-address options (CR-038): ?sample=1&lang=te&view=sim|chat&device=feature|smart|wa&caller=own|other
+  // Page-address options: ?sample=1&lang=te&view=sim|chat&device=feature|smart|wa&caller=own|other
   // They only pre-select things. Nothing starts by itself and no personal data is carried in the address.
   function applyLink() {
     let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
@@ -569,7 +569,6 @@
     $('btn-rec').addEventListener('click', startRecording);
     $('btn-rec-stop').addEventListener('click', stopRecording);
     $('btn-save').addEventListener('click', () => saveSetup(false));
-    $('btn-save-practice').addEventListener('click', () => { if (saveSetup(false)) startFromHome(true); });
     $('btn-sample').addEventListener('click', () => { if (saveSetup(true)) startFromHome(true); });
     $('btn-hyd-demo').addEventListener('click', () => saveSetup('hyderabad'));
     document.querySelectorAll('input[name="home-from"]').forEach(r => r.addEventListener('change', () => setCaller(r.value)));
@@ -590,7 +589,7 @@
     $('btn-code').addEventListener('click', () => { const v = $('in-code').value; $('in-code').value = ''; run({ type: 'ANSWER', text: v, source: 'typed' }); });
     $('in-code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-code').click(); });
     // The number keys 1 and 2 answer yes and no, like the on-screen buttons (and 0 repeats on a feature phone). Only while a call or
-    // chat is running and the person is not typing in a box, so the code word, amount and time can still contain digits (CR-086).
+    // chat is running and the person is not typing in a box, so the code word, amount and time can still contain digits.
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.altKey || e.metaKey || !app.running || (e.key !== '1' && e.key !== '2' && e.key !== '0')) return;
       const tag = e.target && e.target.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
@@ -619,6 +618,7 @@
     $('btn-mic').disabled = true; $('chat-mic').disabled = true; updateMicStatus();
     P.chat.init(app);
     P.device.init(app);
+    if (P.feedback) P.feedback.init(app);
     $('tab-coord').addEventListener('click', () => showScreen('coord'));
     $('btn-min').addEventListener('click', () => setBarMin(!$('topbar').classList.contains('min')));
     $('btn-info').addEventListener('click', () => { const n = $('bar-note'); n.hidden = !n.hidden; $('btn-info').setAttribute('aria-expanded', String(!n.hidden)); });

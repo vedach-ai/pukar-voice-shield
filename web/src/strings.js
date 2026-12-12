@@ -90,12 +90,12 @@
       hi: 'अभी 1930 पर फ़ोन कीजिए।',
       te: 'ఇప్పుడే 1930 కి ఫోన్ చేయండి.'
     },
-    ack_worry: { // once per call, before the simpler question, when she says she is scared or alone (CR-099); hi/te drafted by Claude, native review pending
+    ack_worry: { // once per call, before the simpler question, when she says she is scared or alone; hi/te drafted by Claude, native review pending
       en: 'It is all right. We will take it one step at a time.',
       hi: 'कोई बात नहीं। हम एक-एक करके चलते हैं।',
       te: 'పర్వాలేదు. ఒక్కొక్కటిగా చూద్దాం.'
     },
-    dont_send: { // she said she is about to send money (CR-100); hi/te drafted by Claude, native review pending
+    dont_send: { // she said she is about to send money; hi/te drafted by Claude, native review pending
       en: 'Please do not send any money. Hang up and call your family now.',
       hi: 'कृपया पैसे मत भेजिए। फ़ोन काटिए और अभी अपने घर वालों को फ़ोन कीजिए।',
       te: 'దయచేసి డబ్బు పంపకండి. ఫోన్ పెట్టేసి వెంటనే మీ ఇంట్లో వాళ్ళకి ఫోన్ చేయండి.'
@@ -201,12 +201,12 @@
       hi: '{name} ने {time} पर पुकार को कॉल किया। पुकार को साफ़ पता नहीं चला कि उन्होंने पैसे भेज दिए हैं या नहीं। अभी उन्हें फ़ोन कीजिए। अगर पैसे गए हों तो 1930 पर फ़ोन कीजिए।',
       te: '{name} {time} కి పుకార్‌కి కాల్ చేశారు. వారు డబ్బులు పంపారో లేదో పుకార్‌కి స్పష్టంగా తెలియలేదు. ఇప్పుడే వారికి ఫోన్ చేయండి. డబ్బులు వెళ్ళి ఉంటే 1930 కి ఫోన్ చేయండి.'
     },
-    alert_intent: { // she said she is about to send money (question 3): the family must stop it (CR-100)
+    alert_intent: { // she said she is about to send money (question 3): the family must stop it
       en: '{name} called Pukar at {time}. She said she is about to send money. Call her now and do not let her send it. If money may have gone, call 1930.',
       hi: '{name} ने {time} पर पुकार को कॉल किया। उन्होंने कहा कि वे पैसे भेजने वाली हैं। अभी उन्हें फ़ोन कीजिए और पैसे भेजने से रोकिए। अगर पैसे गए हों तो 1930 पर फ़ोन कीजिए।',
       te: '{name} {time} కి పుకార్‌కి కాల్ చేశారు. వారు డబ్బులు పంపబోతున్నారని చెప్పారు. ఇప్పుడే వారికి ఫోన్ చేసి పంపకుండా ఆపండి. డబ్బులు వెళ్ళి ఉంటే 1930 కి ఫోన్ చేయండి.'
     },
-    alert_noinput: { // Pukar could not hear an answer after the retries: a check-in, never a scam claim (CR-102)
+    alert_noinput: { // Pukar could not hear an answer after the retries: a check-in, never a scam claim
       en: '{name} called Pukar at {time}. Pukar could not hear her answer. This may be a mistaken call, or she may want to talk. Please call her now to check.',
       hi: '{name} ने {time} पर पुकार को कॉल किया। पुकार को उनका जवाब सुनाई नहीं दिया। हो सकता है ग़लती से कॉल लगा हो, या वे बात करना चाहती हों। कृपया अभी उन्हें फ़ोन करके पूछ लीजिए।',
       te: '{name} {time} కి పుకార్‌కి కాల్ చేశారు. వారి సమాధానం పుకార్‌కి వినపడలేదు. పొరపాటున కాల్ అయి ఉండవచ్చు, లేదా వారు మాట్లాడాలనుకుంటున్నారేమో. దయచేసి ఇప్పుడే వారికి ఫోన్ చేసి చూడండి.'
@@ -229,13 +229,12 @@
     ui_phone: { en: 'Family phone number', hi: 'परिवार का फ़ोन नंबर', te: 'కుటుంబ ఫోన్ నంబర్' },
     ui_senior_phone: { en: 'Senior phone number (risk-flag demo)', hi: 'वरिष्ठ का फ़ोन नंबर (रिस्क-फ्लैग डेमो)', te: 'సీనియర్ ఫోన్ నంబర్ (రిస్క్ ఫ్లాగ్ డెమో)' },
     ui_family_email: { en: 'Family email (optional, mailto demo only)', hi: 'परिवार ईमेल (वैकल्पिक, केवल mailto डेमो)', te: 'కుటుంబ ఇమెయిల్ (ఐచ్ఛికం, mailto డెమో మాత్రమే)' },
-    ui_bank_name: { en: 'Saved bank branch or RM name (optional)', hi: 'सेव बैंक शाखा या RM का नाम (वैकल्पिक)', te: 'సేవ్ చేసిన బ్యాంక్ శాఖ లేదా RM పేరు (ఐచ్ఛికం)' },
+    ui_bank_name: { en: 'Saved bank branch or RM name (optional)', hi: 'सहेजी हुई बैंक शाखा या RM का नाम (वैकल्पिक)', te: 'సేవ్ చేసిన బ్యాంక్ శాఖ లేదా RM పేరు (ఐచ్ఛికం)' },
     ui_bank_phone: { en: 'Bank branch or RM phone (optional)', hi: 'बैंक शाखा या RM फ़ोन (वैकल्पिक)', te: 'బ్యాంక్ శాఖ లేదా RM ఫోన్ (ఐచ్ఛికం)' },
     ui_bank_email: { en: 'Verified bank fraud email (optional)', hi: 'सत्यापित बैंक फ्रॉड ईमेल (वैकल्पिक)', te: 'ధృవీకరించిన బ్యాంక్ మోసం ఇమెయిల్ (ఐచ్ఛికం)' },
     ui_cyber_email: { en: 'Cybersecurity contact email (optional)', hi: 'साइबर सुरक्षा संपर्क ईमेल (वैकल्पिक)', te: 'సైబర్ భద్రతా సంప్రదింపు ఇమెయిల్ (ఐచ్ఛికం)' },
     ui_save: { en: 'Save setup', hi: 'सेटअप सहेजें', te: 'సెటప్ సేవ్ చేయండి' },
     ui_sample: { en: 'Practice with sample setup', hi: 'नमूना सेटअप से अभ्यास करें', te: 'నమూనా సెటప్‌తో సాధన చేయండి' },
-    ui_save_practice: { en: 'Save and practice', hi: 'सहेजें और अभ्यास करें', te: 'సేవ్ చేసి సాధన చేయండి' },
     ui_consent_title: { en: 'Consent and anti-abuse demo', hi: 'सहमति और दुरुपयोग रोकथाम का डेमो', te: 'సమ్మతి, దుర్వినియోగ నివారణ డెమో' },
     ui_consent_note: { en: 'Use test details and the demo OTP 1234. This simulates consent on this page. No verification message is sent. In a live deployment, every family and bank branch contact must give double-opt-in OTP consent, and the sending number must be whitelisted under TRAI DLT and Truecaller Verified Business, before any alert is activated. This prevents spam and abuse.', hi: 'परीक्षण के लिए नमूना विवरण और डेमो OTP 1234 इस्तेमाल करें। इस पेज पर सहमति का अभ्यास होता है। कोई सत्यापन संदेश नहीं भेजा जाता। वास्तविक सेवा में हर परिवार और बैंक शाखा संपर्क को डबल-ऑप्ट-इन OTP सहमति देनी होगी, और भेजने वाला नंबर TRAI DLT व Truecaller Verified Business में वाइटलिस्ट होना चाहिए, तभी कोई अलर्ट चालू होगा। इससे स्पैम और दुरुपयोग रुकता है।', te: 'పరీక్ష వివరాలు, డెమో OTP 1234 వాడండి. ఈ పేజీలో సమ్మతిని అనుకరిస్తాం. ధృవీకరణ సందేశం పంపబడదు. నిజమైన సేవలో ప్రతి కుటుంబ, బ్యాంక్ శాఖ సంప్రదింపు డబుల్-ఆప్ట్-ఇన్ OTP సమ్మతి ఇవ్వాలి, పంపే నంబర్ TRAI DLT మరియు Truecaller Verified Business లో వైట్‌లిస్ట్ అయి ఉండాలి; అప్పుడే అలర్ట్‌లు ఆన్ అవుతాయి. ఇది స్పామ్, దుర్వినియోగాన్ని అడ్డుకుంటుంది.' },
     ui_consent_code: { en: 'Demo consent OTP (1234)', hi: 'सहमति का डेमो OTP (1234)', te: 'డెమో సమ్మతి OTP (1234)' },
@@ -288,7 +287,7 @@
     ui_mic_on: { en: 'Listening... tap to stop', hi: 'सुन रहा है... रोकने के लिए दबाएँ', te: 'వింటోంది... ఆపడానికి నొక్కండి' },
     ui_mic_starting: { en: 'Starting microphone…', hi: 'माइक शुरू हो रहा है…', te: 'మైక్ ప్రారంభమవుతోంది…' },
     ui_mic_buttons: { en: 'Mic paused after two missed answers. Use 1 for Yes or 2 for No.', hi: 'दो बार जवाब नहीं सुनाई दिया। हाँ के लिए 1 या नहीं के लिए 2 दबाएँ।', te: 'రెండుసార్లు సమాధానం వినిపించలేదు. అవును కోసం 1 లేదా కాదు కోసం 2 నొక్కండి.' },
-    ui_mic_idle: { en: 'The microphone works during a call or practice. Start one first.', hi: 'माइक कॉल या अभ्यास के दौरान काम करता है। पहले एक शुरू कीजिए।', te: 'మైక్ కాల్ లేదా ప్రాక్టీస్ సమయంలో పనిచేస్తుంది. ముందు ఒకటి మొదలుపెట్టండి.' },
+    ui_mic_idle: { en: 'The microphone works during a call or practice. Start one first.', hi: 'माइक कॉल या अभ्यास के दौरान काम करता है। पहले एक शुरू कीजिए।', te: 'మైక్ కాల్ లేదా సాధన సమయంలో పనిచేస్తుంది. ముందు ఒకటి మొదలుపెట్టండి.' },
     ui_mic_none: { en: 'Voice not available in this browser. Use the buttons.', hi: 'इस ब्राउज़र में आवाज़ उपलब्ध नहीं। बटन इस्तेमाल करें।', te: 'ఈ బ్రౌజర్‌లో వాయిస్ లేదు. బటన్లు వాడండి.' },
     ui_family_panel: { en: 'Family alerts', hi: 'परिवार को सूचना', te: 'కుటుంబానికి అలర్ట్' },
     ui_no_alerts: { en: 'No alerts yet.', hi: 'अभी कोई सूचना नहीं।', te: 'ఇంకా అలర్ట్‌లు లేవు.' },
@@ -343,7 +342,7 @@
     ui_dev_smart: { en: 'Smartphone call', hi: 'स्मार्टफ़ोन कॉल', te: 'స్మార్ట్‌ఫోన్ కాల్' },
     ui_dev_wa: { en: 'Smartphone WhatsApp', hi: 'स्मार्टफ़ोन व्हाट्सऐप', te: 'స్మార్ట్‌ఫోన్ వాట్సాప్' },
     ui_dev_note_feature: { en: 'Voice call and keys only. No screen: nothing is read on her phone. Nothing is installed.', hi: 'सिर्फ़ फ़ोन कॉल और कुंजियाँ। स्क्रीन नहीं। कुछ इंस्टॉल नहीं होता।', te: 'వాయిస్ కాల్, కీలు మాత్రమే. స్క్రీన్ లేదు. ఏదీ ఇన్‌స్టాల్ కాదు.' },
-    ui_dev_note_smart: { en: 'Voice call. Keypad works too. Nothing is installed; WhatsApp is optional, not the safe default.', hi: 'फ़ोन कॉल। कीपैड भी चलता है। कुछ इंस्टॉल नहीं होता; व्हाट्सऐप वैकल्पिक है।', te: 'వాయిస్ కాల్. కీప్యాడ్ కూడా పనిచేస్తుంది. ఏదీ ఇన్‌స్టాల్ కాదు; వాట్సాప్ ఐచ్ఛికం.' },
+    ui_dev_note_smart: { en: 'Voice call. Keypad works too. Nothing is installed; WhatsApp is optional, not the safe default.', hi: 'फ़ोन कॉल। कीपैड भी चलता है। कुछ इंस्टॉल नहीं होता; व्हाट्सऐप वैकल्पिक है, सुरक्षित डिफ़ॉल्ट नहीं।', te: 'వాయిస్ కాల్. కీప్యాడ్ కూడా పనిచేస్తుంది. ఏదీ ఇన్‌స్టాల్ కాదు; వాట్సాప్ ఐచ్ఛికం, సురక్షిత డిఫాల్ట్ కాదు.' },
     ui_obs: { en: 'DEMO observer strip: for viewers only. Not shown on her phone.', hi: 'डेमो दर्शक पट्टी: सिर्फ़ देखने वालों के लिए। उनके फ़ोन पर नहीं दिखती।', te: 'డెమో పరిశీలకుల పట్టీ: చూసేవారికి మాత్రమే. వారి ఫోన్‌లో కనిపించదు.' },
     ui_keys: { en: 'Keys: 1 yes, 2 no, 0 repeat. Code: digits then #, * clears.', hi: 'कुंजियाँ: 1 हाँ, 2 नहीं, 0 दोहराएँ। कोड: अंक फिर #, * मिटाता है।', te: 'కీలు: 1 అవును, 2 కాదు, 0 మళ్ళీ. కోడ్: అంకెలు తర్వాత #, * తుడుస్తుంది.' },
     ui_pin: { en: 'Keypad code (digits, for a feature phone)', hi: 'कीपैड कोड (अंक, फ़ीचर फ़ोन के लिए)', te: 'కీప్యాడ్ కోడ్ (అంకెలు, ఫీచర్ ఫోన్ కోసం)' },
@@ -360,16 +359,16 @@
     ui_tab_setup_s: { en: 'Setup', hi: 'सेटअप', te: 'సెటప్' },
     ui_tab_sim_s: { en: 'Call', hi: 'कॉल', te: 'కాల్' },
     ui_tab_chat_s: { en: 'WhatsApp', hi: 'व्हाट्सऐप', te: 'వాట్సాప్' },
-    ui_tab_coord_s: { en: 'Pilot', hi: 'पायलट', te: 'పైలట్' },
+    ui_tab_coord_s: { en: 'Family view', hi: 'परिवार दृश्य', te: 'కుటుంబ వీక్షణ' },
     hero_setup_t: { en: 'Set up Pukar for a loved one', hi: 'अपनों के लिए पुकार सेट करें', te: 'మీ ఆప్తుల కోసం పుకార్ సెటప్ చేయండి' },
     hero_setup_s: { en: 'Five minutes, once: their name, your voice, a secret code word, and one family number. Nothing is installed on their phone.', hi: 'पाँच मिनट, एक बार: उनका नाम, आपकी आवाज़, एक गुप्त कोड शब्द और परिवार का एक नंबर। उनके फ़ोन में कुछ इंस्टॉल नहीं होता।', te: 'ఐదు నిమిషాలు, ఒక్కసారి: వారి పేరు, మీ గొంతు, ఒక రహస్య కోడ్ పదం, కుటుంబ నంబర్ ఒకటి. వారి ఫోన్‌లో ఏమీ ఇన్‌స్టాల్ చేయరు.' },
     hero_sim_t: { en: 'Call Pukar', hi: 'पुकार को कॉल करें', te: 'పుకార్‌కు కాల్ చేయండి' },
-    hero_sim_s: { en: 'If something feels wrong, call Pukar. Use Practice first if she wants to rehearse safely.', hi: 'कुछ गलत लगे तो पुकार को कॉल करें। सुरक्षित अभ्यास के लिए पहले Practice इस्तेमाल करें।', te: 'ఏదైనా తప్పుగా అనిపిస్తే పుకార్‌కు కాల్ చేయండి. సురక్షితంగా సాధన చేయాలనుకుంటే ముందుగా ప్రాక్టీస్ వాడండి.' },
+    hero_sim_s: { en: 'If something feels wrong, call Pukar. Use Practice first if she wants to rehearse safely.', hi: 'कुछ गलत लगे तो पुकार को कॉल करें। सुरक्षित अभ्यास के लिए पहले अभ्यास इस्तेमाल करें।', te: 'ఏదైనా తప్పుగా అనిపిస్తే పుకార్‌కు కాల్ చేయండి. సురక్షితంగా సాధన చేయాలనుకుంటే ముందుగా సాధన వాడండి.' },
     hero_chat_t: { en: 'See it as a WhatsApp chat', hi: 'व्हाट्सऐप चैट में देखें', te: 'వాట్సాప్ చాట్‌లో చూడండి' },
-    hero_chat_s: { en: 'Pukar speaks first. Answer Yes or No and watch the family alert appear.', hi: 'पुकार पहले बोलती है। हाँ या ना कहें और परिवार का अलर्ट देखें।', te: 'పుకార్ ముందు మాట్లాడుతుంది. అవును లేదా కాదు చెప్పండి, కుటుంబ అలర్ట్ చూడండి.' },
+    hero_chat_s: { en: 'Pukar speaks first. Answer Yes or No and watch the family alert appear.', hi: 'पुकार पहले बोलता है। हाँ या नहीं कहें और परिवार का अलर्ट देखें।', te: 'పుకార్ ముందు మాట్లాడుతుంది. అవును లేదా కాదు చెప్పండి, కుటుంబ అలర్ట్ చూడండి.' },
     hero_coord_t: { en: 'Pilot households', hi: 'पायलट परिवार', te: 'పైలట్ కుటుంబాలు' },
     hero_coord_s: { en: 'Who is set up and which alerts went out. Demo only, kept in this page.', hi: 'कौन सेट अप है और कौन से अलर्ट गए। केवल डेमो, इसी पेज में।', te: 'ఎవరు సెటప్ అయ్యారు, ఏ అలర్ట్‌లు వెళ్లాయి. డెమో మాత్రమే, ఈ పేజీలోనే.' },
-    ui_tab_coord: { en: 'Demo & pilot', hi: 'डेमो और पायलट', te: 'డెమో మరియు పైలట్' },
+    ui_tab_coord: { en: 'Family & bank view', hi: 'परिवार और बैंक दृश्य', te: 'కుటుంబం & బ్యాంక్ వీక్షణ' },
     ui_coord_title: { en: 'Pilot coordinator (DEMO, one household, memory only)', hi: 'पायलट समन्वयक (डेमो, एक परिवार, सिर्फ़ मेमोरी)', te: 'పైలట్ సమన్వయకర్త (డెమో, ఒక కుటుంబం, మెమరీ మాత్రమే)' },
     ui_coord_none: { en: 'No household set up yet.', hi: 'अभी कोई परिवार सेट नहीं।', te: 'ఇంకా కుటుంబం సెటప్ కాలేదు.' },
     ui_coord_alerts: { en: 'alerts', hi: 'सूचनाएँ', te: 'అలర్ట్‌లు' },
@@ -383,7 +382,7 @@
     ui_hold_other: { en: 'No Pukar number is saved on this key.', hi: 'इस कुंजी पर पुकार का नंबर सेव नहीं है।', te: 'ఈ కీపై పుకార్ నంబర్ సేవ్ కాలేదు.' },
     ui_hold_called: { en: 'Held for one second: calling Pukar.', hi: 'एक सेकंड दबाया: पुकार को कॉल हो रहा है।', te: 'ఒక సెకను నొక్కారు: పుకార్‌కి కాల్ అవుతోంది.' }
     ,ui_wispr_title: { en: 'Wispr Flow Real-Time Cleanup', hi: 'Wispr Flow रियल-टाइम क्लीनअप', te: 'Wispr Flow రియల్-టైమ్ క్లీనప్' }
-    ,ui_wispr_help: { en: 'Demo only: press a sample panicked, mixed-language sentence. Pukar cleans it on this device and shows what it understood. It counts as her answer only at a yes or no question.', hi: 'सिर्फ़ डेमो: घबराहट वाला मिला-जुला वाक्य दबाइए। पुकार उसे इसी डिवाइस पर साफ़ करती है और दिखाती है कि क्या समझा। यह तभी उनका जवाब माना जाता है जब हाँ या नहीं वाला सवाल हो।', te: 'డెమో మాత్రమే: కంగారుగా మాట్లాడిన మిశ్రమ భాష వాక్యాన్ని నొక్కండి. పుకార్ దాన్ని ఈ పరికరంలోనే శుభ్రపరిచి, ఏం అర్థమైందో చూపిస్తుంది. అవును లేదా కాదు ప్రశ్న వద్ద మాత్రమే అది ఆమె సమాధానంగా లెక్కించబడుతుంది.' }
+    ,ui_wispr_help: { en: 'Demo only: press a sample panicked, mixed-language sentence. Pukar cleans it on this device and shows what it understood. It counts as her answer only at a yes or no question.', hi: 'सिर्फ़ डेमो: घबराहट वाला मिला-जुला वाक्य दबाइए। पुकार उसे इसी डिवाइस पर साफ़ करता है और दिखाती है कि क्या समझा। यह तभी उनका जवाब माना जाता है जब हाँ या नहीं वाला सवाल हो।', te: 'డెమో మాత్రమే: కంగారుగా మాట్లాడిన మిశ్రమ భాష వాక్యాన్ని నొక్కండి. పుకార్ దాన్ని ఈ పరికరంలోనే శుభ్రపరిచి, ఏం అర్థమైందో చూపిస్తుంది. అవును లేదా కాదు ప్రశ్న వద్ద మాత్రమే అది ఆమె సమాధానంగా లెక్కించబడుతుంది.' }
     ,ui_wispr_te: { en: 'Test Telugu-English panic', hi: 'तेलुगु-अंग्रेज़ी घबराहट जाँचें', te: 'తెలుగు-ఇంగ్లీష్ ఆందోళన పరీక్షించండి' }
     ,ui_wispr_hi: { en: 'Test Hindi-English panic', hi: 'हिंदी-अंग्रेज़ी घबराहट जाँचें', te: 'హిందీ-ఇంగ్లీష్ ఆందోళన పరీక్షించండి' }
     ,ui_wispr_en: { en: 'Test English panic', hi: 'अंग्रेज़ी घबराहट जाँचें', te: 'ఇంగ్లీష్ ఆందోళన పరీక్షించండి' }
@@ -399,24 +398,24 @@
     ,ui_email_summary: { en: 'Draft email to family', hi: 'परिवार को ईमेल ड्राफ्ट', te: 'కుటుంబానికి ఇమెయిల్ డ్రాఫ్ట్' }
     ,ui_email_bank: { en: 'Draft email to bank fraud contact', hi: 'बैंक फ्रॉड संपर्क को ईमेल ड्राफ्ट', te: 'బ్యాంక్ మోసం సంప్రదింపుకు ఇమెయిల్ డ్రాఫ్ట్' }
     ,ui_email_cyber: { en: 'Draft email to cybersecurity contact', hi: 'साइबर सुरक्षा संपर्क को ईमेल ड्राफ्ट', te: 'సైబర్ భద్రతా సంప్రదింపుకు ఇమెయిల్ డ్రాఫ్ట్' }
-    ,ui_mail_intro: { en: 'Email drafts for this alert. Each opens your own email app with the summary filled in. Pukar sends nothing itself.', hi: 'इस अलर्ट के लिए ईमेल ड्राफ्ट। हर एक आपके अपने ईमेल ऐप में सार भरकर खुलता है। पुकार खुद कुछ नहीं भेजता।', te: 'ఈ హెచ్చరిక కోసం ఇమెయిల్ డ్రాఫ్ట్‌లు. ప్రతిదీ సారాంశంతో మీ స్వంత ఇమెయిల్ యాప్‌ను తెరుస్తుంది. పుకార్ స్వయంగా ఏమీ పంపదు.' }
+    ,ui_mail_intro: { en: 'Email drafts for this alert. Each opens your own email app with the summary filled in. Pukar sends nothing itself.', hi: 'इस अलर्ट के लिए ईमेल ड्राफ्ट। हर एक आपके अपने ईमेल ऐप में सार भरकर खुलता है। पुकार खुद कुछ नहीं भेजता।', te: 'ఈ అలర్ట్ కోసం ఇమెయిల్ డ్రాఫ్ట్‌లు. ప్రతిదీ సారాంశంతో మీ స్వంత ఇమెయిల్ యాప్‌ను తెరుస్తుంది. పుకార్ స్వయంగా ఏమీ పంపదు.' }
     ,ui_say_label: { en: 'Speak with Wispr Flow or Type Here', hi: 'Wispr Flow से बोलें या यहाँ लिखें', te: 'Wispr Flow తో మాట్లాడండి లేదా ఇక్కడ టైప్ చేయండి' }
     ,ui_say_ph: { en: 'Press Wispr Flow hotkey & speak in Telugu, Hindi, or English...', hi: 'Wispr Flow हॉटकी दबाएँ और तेलुगु, हिन्दी या अंग्रेज़ी में बोलें...', te: 'Wispr Flow హాట్‌కీ నొక్కి తెలుగు, హిందీ లేదా ఇంగ్లీష్‌లో మాట్లాడండి...' }
     ,ui_intent_yes: { en: 'Heard: yes', hi: 'सुना: हाँ', te: 'విన్నది: అవును' }
     ,ui_intent_no: { en: 'Heard: no', hi: 'सुना: नहीं', te: 'విన్నది: కాదు' }
-    ,ui_intent_scam: { en: 'Heard: signs of a scam (counted as yes)', hi: 'सुना: ठगी के संकेत (हाँ माना गया)', te: 'విన్నది: మోసం సంకేతాలు (అవును గా లెక్కించాం)' }
+    ,ui_intent_scam: { en: 'Heard: signs of a scam (counted as yes)', hi: 'सुना: ठगी के संकेत (हाँ माना गया)', te: 'విన్నది: మోసం సంకేతాలు (అవునుగా లెక్కించాం)' }
     ,ui_intent_unclear: { en: 'Not sure what you meant. Please say yes or no.', hi: 'समझ नहीं आया। कृपया हाँ या नहीं बोलिए।', te: 'అర్థం కాలేదు. దయచేసి అవును లేదా కాదు అని చెప్పండి.' }
     ,ui_demo_phone: { en: 'Demo: choose her phone type', hi: 'डेमो: उनका फ़ोन चुनिए', te: 'డెమో: వారి ఫోన్ రకం ఎంచుకోండి' }
     ,ui_say_waiting: { en: 'Waiting for your words…', hi: 'आपके शब्दों का इंतज़ार है…', te: 'మీ మాటల కోసం ఎదురుచూస్తున్నాం…' }
-    ,ui_say_empty: { en: 'Nothing to send yet. Hold the Wispr Flow key, speak, then press Send.', hi: 'अभी भेजने के लिए कुछ नहीं है। Wispr Flow की कुंजी दबाकर बोलिए, फिर भेजें दबाइए।', te: 'ఇంకా పంపడానికి ఏమీ లేదు. Wispr Flow కీ నొక్కి పట్టి మాట్లాడి, ఆ తర్వాత Send నొక్కండి.' }
+    ,ui_say_empty: { en: 'Nothing to send yet. Hold the Wispr Flow key, speak, then press Send.', hi: 'अभी भेजने के लिए कुछ नहीं है। Wispr Flow की कुंजी दबाकर बोलिए, फिर भेजें दबाइए।', te: 'ఇంకా పంపడానికి ఏమీ లేదు. Wispr Flow కీ నొక్కి పట్టి మాట్లాడి, ఆ తర్వాత పంపండి నొక్కండి.' }
     ,ui_say_ended: { en: 'The call has ended. Start again to continue.', hi: 'कॉल ख़त्म हो गई है। फिर से शुरू कीजिए।', te: 'కాల్ ముగిసింది. మళ్ళీ మొదలుపెట్టండి.' }
     ,ui_mic_busy: { en: 'The microphone is busy or missing. Another app (for example Wispr Flow) may be using it. Use the box or the buttons.', hi: 'माइक्रोफ़ोन व्यस्त है या नहीं मिल रहा। कोई और ऐप (जैसे Wispr Flow) इसे इस्तेमाल कर रही हो सकती है। बॉक्स या बटन इस्तेमाल कीजिए।', te: 'మైక్రోఫోన్ బిజీగా ఉంది లేదా కనబడలేదు. వేరే యాప్ (ఉదాహరణకు Wispr Flow) దీన్ని వాడుతుండవచ్చు. బాక్స్ లేదా బటన్లు వాడండి.' }
     ,ui_mic_network: { en: 'The speech service cannot be reached. Use the box or the buttons.', hi: 'स्पीच सेवा तक पहुँच नहीं हो पा रही। बॉक्स या बटन इस्तेमाल कीजिए।', te: 'స్పీచ్ సేవ అందుబాటులో లేదు. బాక్స్ లేదా బటన్లు వాడండి.' }
     ,ui_mic_failed: { en: 'The microphone did not start. Try again, or use the box or the buttons.', hi: 'माइक्रोफ़ोन शुरू नहीं हुआ। फिर कोशिश कीजिए, या बॉक्स या बटन इस्तेमाल कीजिए।', te: 'మైక్రోఫోన్ మొదలవలేదు. మళ్ళీ ప్రయత్నించండి, లేదా బాక్స్ లేదా బటన్లు వాడండి.' }
     ,code_ok: { en: 'Code accepted.', hi: 'कोड सही है।', te: 'కోడ్ సరైనది.' }
     ,ui_code_label: { en: 'Say or type the secret code word', hi: 'गुप्त कोड शब्द बोलिए या लिखिए', te: 'రహస్య కోడ్ పదం చెప్పండి లేదా టైప్ చేయండి' }
-    ,ui_wispr_notsent: { en: 'Shown only. Pukar is not asking a yes or no question now, so nothing was sent.', hi: 'सिर्फ़ दिखाया गया। पुकार अभी हाँ या नहीं वाला सवाल नहीं पूछ रही, इसलिए कुछ भेजा नहीं गया।', te: 'చూపించడానికి మాత్రమే. పుకార్ ఇప్పుడు అవును లేదా కాదు ప్రశ్న అడగడం లేదు, కాబట్టి ఏదీ పంపబడలేదు.' }
-    ,ui_dev_help: { en: 'Pick the kind of phone she has. Feature phone: keys only. Hold the saved key to call, then use the keypad (1 yes, 2 no, 0 say it again). Smartphone: Yes and No buttons. WhatsApp: the chat view.', hi: 'चुनिए कि उनके पास कौन-सा फ़ोन है। फ़ीचर फ़ोन: सिर्फ़ बटन। कॉल के लिए सेव की हुई कुंजी दबाए रखें, फिर कीपैड (1 हाँ, 2 नहीं, 0 फिर से बोलो)। स्मार्टफ़ोन: हाँ और नहीं बटन। व्हाट्सऐप: चैट दृश्य।', te: 'వారి దగ్గర ఏ ఫోన్ ఉందో ఎంచుకోండి. ఫీచర్ ఫోన్: కీలు మాత్రమే. కాల్ కోసం సేవ్ చేసిన కీని నొక్కి పట్టుకోండి, తర్వాత కీప్యాడ్ (1 అవును, 2 కాదు, 0 మళ్లీ చెప్పండి). స్మార్ట్\u200cఫోన్: అవును, కాదు బటన్లు. వాట్సాప్: చాట్ వీక్షణ.' }
+    ,ui_wispr_notsent: { en: 'Shown only. Pukar is not asking a yes or no question now, so nothing was sent.', hi: 'सिर्फ़ दिखाया गया। पुकार अभी हाँ या नहीं वाला सवाल नहीं पूछ रहा, इसलिए कुछ भेजा नहीं गया।', te: 'చూపించడానికి మాత్రమే. పుకార్ ఇప్పుడు అవును లేదా కాదు ప్రశ్న అడగడం లేదు, కాబట్టి ఏదీ పంపబడలేదు.' }
+    ,ui_dev_help: { en: 'Pick the kind of phone she has. Feature phone: keys only. Hold the saved key to call, then use the keypad (1 yes, 2 no, 0 say it again). Smartphone: Yes and No buttons. WhatsApp: the chat view.', hi: 'चुनिए कि उनके पास कौन-सा फ़ोन है। फ़ीचर फ़ोन: सिर्फ़ कुंजियाँ। कॉल के लिए सेव की हुई कुंजी दबाए रखें, फिर कीपैड (1 हाँ, 2 नहीं, 0 दोहराएँ)। स्मार्टफ़ोन: हाँ और नहीं बटन। व्हाट्सऐप: चैट दृश्य।', te: 'వారి దగ్గర ఏ ఫోన్ ఉందో ఎంచుకోండి. ఫీచర్ ఫోన్: కీలు మాత్రమే. కాల్ కోసం సేవ్ చేసిన కీని నొక్కి పట్టుకోండి, తర్వాత కీప్యాడ్ (1 అవును, 2 కాదు, 0 మళ్లీ చెప్పండి). స్మార్ట్\u200cఫోన్: అవును, కాదు బటన్లు. వాట్సాప్: చాట్ వీక్షణ.' }
     ,ui_mic_why_audio: { en: 'The microphone did not start listening. Check that it is allowed and not in use by another app (for example Wispr Flow).', hi: 'माइक्रोफ़ोन ने सुनना शुरू नहीं किया। देखिए कि वह चालू है और कोई दूसरा ऐप (जैसे Wispr Flow) उसे इस्तेमाल नहीं कर रहा।', te: 'మైక్రోఫోన్ వినడం మొదలుపెట్టలేదు. అది అనుమతించబడిందో, మరో యాప్ (ఉదా. Wispr Flow) వాడటం లేదో చూడండి.' }
     ,ui_mic_why_nosound: { en: 'The microphone is on but no sound reached it. Check that the right microphone is selected and its volume is up.', hi: 'माइक्रोफ़ोन चालू है पर कोई आवाज़ नहीं पहुँची। देखिए कि सही माइक्रोफ़ोन चुना है और उसकी आवाज़ बढ़ी हुई है।', te: 'మైక్రోఫోన్ ఆన్\u200cలో ఉంది కానీ శబ్దం చేరలేదు. సరైన మైక్రోఫోన్ ఎంచుకున్నారో, వాల్యూమ్ ఉందో చూడండి.' }
     ,ui_mic_why_nowords: { en: 'Sound was heard but no words could be made out. Speak a little slower and closer, or use the box or the buttons.', hi: 'आवाज़ सुनाई दी पर शब्द समझ नहीं आए। थोड़ा धीरे और पास से बोलिए, या बॉक्स या बटन इस्तेमाल कीजिए।', te: 'శబ్దం వినిపించింది కానీ మాటలు అర్థం కాలేదు. కొంచెం నెమ్మదిగా, దగ్గరగా మాట్లాడండి, లేదా బాక్స్ లేదా బటన్లు వాడండి.' }

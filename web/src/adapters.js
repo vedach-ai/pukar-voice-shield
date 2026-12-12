@@ -115,7 +115,7 @@
           else if (lang !== 'te') { this.noVoice = lang; if (this.onNoVoice) this.onNoVoice(lang); }
           resolve(ok);
         };
-        this._fin = fin;   // stop() settles this at once; some voices never send an end or cancel event (CR-042)
+        this._fin = fin;   // stop() settles this at once; some voices never send an end or cancel event
         const guard = setTimeout(() => fin(false), 2500 + text.length * 120); // some browsers never fire onend
         let started = false;
         u.onstart = () => { started = true; };
@@ -130,7 +130,7 @@
       const media = this.win.navigator && this.win.navigator.mediaDevices;
       if (!media || typeof media.getUserMedia !== 'function') return true; // recognition owns permission in older browsers
       // Already allowed: do not open and close the microphone first. Starting recognition right after a stream is released made
-      // the FIRST press hear nothing on Windows Chrome while the second worked (CR-083).
+      // the FIRST press hear nothing on Windows Chrome while the second worked.
       try {
         const perm = this.win.navigator.permissions && await this.win.navigator.permissions.query({ name: 'microphone' });
         if (perm && perm.state === 'granted') { this.micGranted = true; return true; }
@@ -148,7 +148,7 @@
     // Resolves {text, confidence} on speech, null on real silence, or {error} when the microphone did not work
     // (not allowed, no device, language not supported, or recognition ended at once). Errors are NOT silence.
     // One quiet retry when recognition ends at once without hearing anything: the first start after the browser or the device
-    // wakes is the one that fails; the family is not told about a hiccup (CR-083).
+    // wakes is the one that fails; the family is not told about a hiccup.
     async listen(lang, timeoutMs, onReady) {
       const first = await this.listenOnce(lang, timeoutMs, onReady);
       const same = () => this.listenTicket && this.listenTicket === this._issued;   // no stop() and no newer listen meanwhile
@@ -168,7 +168,7 @@
         const r = new this.Rec(), t0 = Date.now();
         this.rec = r; r.lang = SPEECH_LANG[lang]; r.interimResults = true; r.maxAlternatives = 3; r.continuous = false;
         let got = null, err = null, done = false, interim = null;
-        const heard = this.lastListen = { audio: false, sound: false, words: false };   // why a silence was a silence (CR-082)
+        const heard = this.lastListen = { audio: false, sound: false, words: false };   // why a silence was a silence
         const fin = () => {
           if (done) return; done = true; clearTimeout(timer);
           if (this.rec === r) this.rec = null;

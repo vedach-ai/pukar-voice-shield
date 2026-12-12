@@ -31,7 +31,7 @@ test('strings: every key has en, hi, te; placeholders match across languages', (
 test('brief wording kept verbatim for the lines the brief gave', () => {
   assert.equal(S.t('en', 'q_arrest'), 'Is someone saying you are arrested, or asking for money?');
   assert.equal(S.t('hi', 'q_instruct'), 'क्या उन्होंने वीडियो पर रहने, पैसे देने, या कुछ इंस्टॉल करने के लिए कहा?');
-  assert.equal(S.t('te', 'scam_line'), 'ఇది మోసం. డబ్బు పంపకండి, OTP చెప్పకండి, ఏదీ ఇన్‌స్టాల్ చేయకండి.');
+  assert.equal(S.t('te', 'scam_line'), 'ఇది మోసంలా అనిపిస్తోంది. డబ్బు పంపకండి, OTP చెప్పకండి, ఏదీ ఇన్‌స్టాల్ చేయకండి.');
   assert.equal(S.t('en', 'alert', { name: 'Lakshmi', time: '10:00' }), 'Lakshmi called Pukar at 10:00. Call her now.');
 });
 
@@ -149,14 +149,14 @@ test('noise: once buttons-only, voice answers are ignored but buttons work', () 
 
 test('not sure: repeat the question once, then play the family OWN message (if any) and stop (never guess)', () => {
   const r1 = drive(mk(), [START, say('maybe')]);
-  assert.equal(r1.said.at(-1), 'Is someone scaring you, or asking for money? Yes or no?');   // simpler wording on the repeat
+  assert.equal(r1.said.at(-1), 'Is someone saying you are arrested, or asking for money?');   // question 1 is repeated in its own words
   assert.equal(r1.state.ended, false);
   const r2 = drive(mk({ familyMessage: 'Please call me now.' }), [START, say('maybe'), say('hmm')]);
   assert.equal(r2.state.outcome, 'unsure');
   assert.ok(r2.effects.some(e => e.type === 'play_family'));
   assert.ok(r2.said.includes('If you are unsure, hang up and call your family.'));
   assert.equal(r2.said.at(-1), 'If they call back, do not answer. Call your family.');
-  // Fail safe (CR-073): when Pukar cannot judge the answer it tells the family, besides the neutral start alert.
+  // Fail safe: when Pukar cannot judge the answer it tells the family, besides the neutral start alert.
   const al = r2.effects.filter(e => e.type === 'alert');
   assert.deepEqual(al.map(e => e.key), ['alert', 'alert_unsure']);
   assert.ok(/could not tell if she is being threatened/.test(al[1].text) && !/maybe|hmm/i.test(al[1].text));   // no transcript
@@ -294,7 +294,7 @@ test('chat: concept wording, family voice message without the code word, scam li
   const r = drive(mkc(), [START, yes, yes]);
   assert.ok(r.said.includes("Your family's voice message."));
   assert.ok(r.said.includes('Did they tell you to stay on video, pay, or install anything?'));
-  assert.ok(r.said.includes('This is a scam. Do not pay, share an OTP or install anything. Hang up and call your family.'));
+  assert.ok(r.said.includes('This sounds like a scam. Do not pay, share an OTP or install anything. Hang up and call your family.'));
   assert.ok(!r.said.join(' ').toLowerCase().includes('mango'), 'code word must not be spoken');
   const a = r.effects.filter(e => e.type === 'alert').at(-1);
   assert.equal(a.text, 'Lakshmi called Pukar at 10:00 AM. Suspected digital arrest: she was told to stay on video, pay or install something. Call her now.');
@@ -312,7 +312,7 @@ test('chat: rest of the flow behaves like the call flow (money, details, no-inpu
 
 test('repeat (key 0): simpler wording of the current question; code step repeats as is; extra tests for D15/D21', () => {
   const r = drive(mk(), [START, { type: 'REPEAT' }]);
-  assert.equal(r.said.at(-1), 'Is someone scaring you, or asking for money? Yes or no?');
+  assert.equal(r.said.at(-1), 'Is someone saying you are arrested, or asking for money?');   // same words: the simpler line used to drop "arrested"
   assert.equal(r.state.step, 'q_arrest');
   const o = drive(mk({ callerType: 'other' }), [START, { type: 'REPEAT' }]);
   assert.equal(o.said.at(-1), 'Please say your secret code word.');
@@ -335,7 +335,7 @@ test('another phone: no alert before the code is right; right code alerts once; 
 
 test('silence and hang-up still alert once at the start (a forced no or a dead phone is not safe)', () => {
   const s = drive(mk(), [START, { type: 'SILENCE' }, { type: 'SILENCE' }, { type: 'SILENCE' }]);
-  assert.deepEqual(s.effects.filter(e => e.type === 'alert').map(e => e.key), ['alert', 'alert_noinput']);   // CR-073: silence also tells the family
+  assert.deepEqual(s.effects.filter(e => e.type === 'alert').map(e => e.key), ['alert', 'alert_noinput']);   // silence also tells the family
   const h = drive(mk(), [START, { type: 'HANGUP' }]);
   assert.equal(h.effects.filter(e => e.type === 'alert').length, 1);
 });

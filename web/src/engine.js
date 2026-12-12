@@ -30,13 +30,13 @@
   }
 
   const promptKey = st => (st.channel === 'chat' && CHAT_KEY[st.step]) || PROMPT_KEY[st.step];
-  // Simpler wording of the current question (CR-028, questions only). Falls back to the normal line.
-  // Question 1 is repeated in its OWN words: the simpler line used to drop "arrested" and asked something broader (policy P3, D-3).
+  // Simpler wording of the current question. Falls back to the normal line.
+  // Question 1 is repeated in its OWN words: the simpler line used to drop "arrested" and asked something broader.
   const SAME_WORDS = ['q_arrest'];
   const altKey = st => { const k = promptKey(st); return !SAME_WORDS.includes(k) && P.strings.S[k + '_alt'] ? k + '_alt' : k; };
   const say = (st, key, vars, speaker) => ({ type: 'say', key, speaker: speaker || 'pukar', text: t(st.lang, key, vars) });
   const nameVars = st => ({ name: st.name });
-  // Family alert (CR-031): one neutral alert on every real call, plus one escalation after question 2.
+  // Family alert: one neutral alert on every real call, plus one escalation after question 2.
   function raiseAlert(st, key, effects) {
     if (st.practice) return;
     if (st.alertedKeys && st.alertedKeys.includes(key)) return;   // one alert of each type per call
@@ -76,16 +76,17 @@
   function onUnclear(st, effects, heard) {
     st.unclear += 1;
     if (st.unclear === 1) {                       // repeat the question once, in simpler words
-      if (heard && !st.worryAcked && worried(heard)) { st.worryAcked = true; effects.push(say(st, 'ack_worry')); }   // answer the feeling once (CR-099)
+      if (heard && !st.worryAcked && worried(heard)) { st.worryAcked = true; effects.push(say(st, 'ack_worry')); }   // answer the feeling once
       effects.push(say(st, altKey(st)));
       effects.push({ type: 'expect', step: st.step, buttonsOnly: st.buttonsOnly });
     } else {                                       // then stop guessing
       // Play the family's OWN message (their recording or their typed text) only. The built-in fallback says "this is a scam",
-      // which is false here: Pukar could not tell (CR-080).
+      // which is false here: Pukar could not tell.
       if (st.hasRecording || st.familyMessage) playFamily(st, effects);
+      if (st.sentSeen && st.step !== 'q_money') effects.push(say(st, 'call_1930'));   // she said she sent money: 1930 advice
       effects.push(say(st, 'advice_unsure'));
       effects.push(say(st, 'callback'));
-      raiseAlert(st, st.step === 'q_money' || st.sentSeen ? 'alert_unsure_money' : 'alert_unsure', effects);   // CR-140: she said she had sent money while q1/q2 was open: the family text says so (no jump, no 1930 to her)   // could not judge her answer: tell the family
+      raiseAlert(st, st.step === 'q_money' || st.sentSeen ? 'alert_unsure_money' : 'alert_unsure', effects);   // she said she had sent money while q1/q2 was open: the family text says so (no jump, no 1930 to her)   // could not judge her answer: tell the family
       end(st, 'unsure', effects);
     }
   }
@@ -121,7 +122,7 @@
       }
       effects.push(say(st, 'officer', null, 'officer'));
       effects.push(say(st, 'coach'));
-      effects.push(say(st, 'officer2', null, 'officer'));      // redial rehearsal (CR-022)
+      effects.push(say(st, 'officer2', null, 'officer'));      // redial rehearsal
       effects.push(say(st, 'callback'));
       return end(st, 'practice_done', effects);
     }
@@ -147,7 +148,7 @@
   function answerCode(st, text, effects) {
     if (codeMatches(text, st.codeWord)) {
       raiseAlert(st, 'alert', effects);
-      // Not a second greeting: she already heard hello. A written note only (never spoken), then the first question (CR-079).
+      // Not a second greeting: she already heard hello. A written note only (never spoken), then the first question.
       effects.push({ type: 'note', key: 'code_ok', text: t(st.lang, 'code_ok') });
       return enter(st, 'q_arrest', effects);
     }
@@ -163,20 +164,23 @@
 
   function answerYesNo(st, kind, effects) {
     if (st.step === 'q_arrest') {
-      // A "no" after she has already talked about the scam (a verification, a secret, a payment) is not proof it is safe (policy P1): ask the family.
+      // A "no" after she has already talked about the scam (a verification, a secret, a payment) is not proof it is safe : ask the family.
       if (kind === 'no' && st.scamSeen) { st.unclear = 1; return onUnclear(st, effects); }
       if (kind === 'no') { effects.push(say(st, 'no_threat')); return end(st, 'no_threat', effects); }
       playFamily(st, effects);
       return enter(st, 'q_instruct', effects);
     }
     if (st.step === 'q_instruct') {
-      if (kind === 'no') { effects.push(say(st, 'advice_unsure')); effects.push(say(st, 'callback')); return end(st, 'unsure', effects); }
+      if (kind === 'no') {
+        if (st.sentSeen) { effects.push(say(st, 'call_1930')); raiseAlert(st, 'alert_unsure_money', effects); }   //
+        effects.push(say(st, 'advice_unsure')); effects.push(say(st, 'callback')); return end(st, 'unsure', effects);
+      }
       effects.push(say(st, st.channel === 'chat' ? 'scam_line_chat' : 'scam_line'));
       raiseAlert(st, st.channel === 'chat' ? 'alert_chat' : 'alert_scam', effects);
       return enter(st, 'q_money', effects);
     }
     if (st.step === 'q_money') {
-      if (kind === 'no') { effects.push(say(st, 'money_no')); effects.push(say(st, 'callback')); return end(st, 'scam_stopped', effects); }
+      if (kind === 'no' && !st.sentSeen) { effects.push(say(st, 'money_no')); effects.push(say(st, 'callback')); return end(st, 'scam_stopped', effects); }   // not after "I sent it" at q1/q2
       effects.push(say(st, 'call_1930'));
       return enter(st, 'details', effects);
     }
@@ -241,6 +245,7 @@
           finishDetails(st, effects); break;
         }
         const p = parseAnswer(text, { step: st.step });
+        if (p.sent && st.step !== 'q_money') st.sentSeen = true;   //
         if (p.kind === 'lang') {
           st.lang = p.lang;
           effects.push(say(st, promptKey(st)));
@@ -248,9 +253,9 @@
         } else if (p.kind === 'yes' || p.kind === 'no') answerYesNo(st, p.kind, effects);
         else if (p.kind === 'coercion' && st.step !== 'q_money') {
           answerYesNo(st, 'yes', effects);
-          if (p.transfer && st.step === 'q_instruct') answerYesNo(st, 'yes', effects);   // D-28: an authority demanding a transfer is both the arrest talk and the instruction: go to the money question
+          if (p.transfer && st.step === 'q_instruct') answerYesNo(st, 'yes', effects);   // an authority demanding a transfer is both the arrest talk and the instruction: go to the money question
         }   // describing the scam answers q1 and q2; it says nothing about money sent
-        else if (p.intent && st.step === 'q_money') {                 // she is about to send money: stop it and tell the family now (CR-100)
+        else if (p.intent && st.step === 'q_money') {                 // she is about to send money: stop it and tell the family now
           effects.push(say(st, 'dont_send')); effects.push(say(st, 'callback')); raiseAlert(st, 'alert_intent', effects); end(st, 'intent_to_send', effects);
         } else { if (p.scam) st.scamSeen = true; if (p.sent) st.sentSeen = true; onUnclear(st, effects, text); }
         break;

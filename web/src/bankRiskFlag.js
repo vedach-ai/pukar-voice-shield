@@ -15,7 +15,7 @@
 
   function isEscalationEffect(effect, session) {
     return !!(effect && session && !session.practice && effect.type === 'alert' &&
-      effect.key === 'alert_scam');   // confirmed coercion only; a failed code word alerts the family but sends no bank flag (decided 11 Dec 2026, D-4)
+      effect.key === 'alert_scam');   // confirmed coercion only; a failed code word alerts the family but sends no bank flag
   }
 
   P.bankRiskFlag = { RISK_TYPE, buildBankRiskFlag, isEscalationEffect };

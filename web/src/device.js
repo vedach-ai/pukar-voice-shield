@@ -28,7 +28,7 @@
     return { buf };
   }
 
-  // Hold-to-call (CR-027): pure decision. key held for heldMs; savedKey is the speed-dial key (2 to 9).
+  // Hold-to-call: pure decision. key held for heldMs; savedKey is the speed-dial key (2 to 9).
   const HOLD_MS = 700;
   function holdDecision(key, savedKey, heldMs) {
     if (key === '1') return 'voicemail';
