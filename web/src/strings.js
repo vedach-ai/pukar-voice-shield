@@ -266,6 +266,7 @@
     ui_scenario_arrest: { en: 'Someone says you are under arrest.', hi: 'कोई कहता है कि आप गिरफ़्तार हैं।', te: 'ఎవరో మీరు అరెస్ట్ అయ్యారని చెబుతున్నారు.' },
     ui_stop_line: { en: 'STOP > DISCONNECT > PUKAR', hi: 'रुकें > कॉल काटें > पुकार', te: 'ఆపండి > కట్ చేయండి > పుకార్' },
     ui_home_chat: { en: 'Use chat instead', hi: 'चैट इस्तेमाल करें', te: 'బదులుగా చాట్ వాడండి' },
+    ui_home_more: { en: 'More options', hi: 'और विकल्प', te: 'మరిన్ని ఎంపికలు' },
     ui_home_who: { en: 'In a real rollout, Pukar alerts the saved family contact. This demo sends nothing. Practice uses a safe sample.', hi: 'असली उपयोग में पुकार सेव किए परिवार संपर्क को अलर्ट करेगा। यह डेमो कुछ नहीं भेजता। अभ्यास सुरक्षित नमूना इस्तेमाल करता है।', te: 'నిజమైన వినియోగంలో పుకార్ సేవ్ చేసిన కుటుంబ సంప్రదింపుకు అలర్ట్ పంపుతుంది. ఈ డెమో ఏమీ పంపదు. సాధన సురక్షిత నమూనాను వాడుతుంది.' },
     ui_home_setup_first: { en: 'Family setup is needed once before Pukar can help. Save the family contact, then return to Help now.', hi: 'पुकार मदद करे उससे पहले परिवार सेटअप एक बार करना होगा। परिवार संपर्क सेव करें, फिर अभी मदद पर लौटें।', te: 'పుకార్ సహాయం చేయడానికి ముందు కుటుంబ సెటప్ ఒక్కసారి అవసరం. కుటుంబ సంప్రదింపును సేవ్ చేసి, తర్వాత ఇప్పుడే సహాయానికి తిరిగి రండి.' },
     ui_family_views: { en: 'Pukar for family', hi: 'परिवार के लिए पुकार', te: 'కుటుంబం కోసం పుకార్' },

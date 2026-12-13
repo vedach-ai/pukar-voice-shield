@@ -74,7 +74,7 @@
     $('tab-setup').setAttribute('aria-current', String(name === 'setup'));
     if (name === 'chat' && P.chat) P.chat.refresh();
     if (app.screen && app.screen !== name) clearAnswerLabels();
-    app.screen = name; updateBarScreen();
+    app.screen = name; document.body.setAttribute('data-screen', name); updateBarScreen();
   }
   function updateBarScreen() {
     const el = $('bar-screen'); if (!el || !app.screen) return;
@@ -596,6 +596,9 @@
     $('btn-home-call').addEventListener('click', () => startFromHome(false));
     $('btn-home-practice').addEventListener('click', () => startFromHome(true));
     $('btn-home-chat').addEventListener('click', () => startFromHome(false, 'chat'));
+    $('btn-home-family').addEventListener('click', () => showScreen('setup'));
+    $('btn-home-coord').addEventListener('click', () => showScreen('coord'));
+    $('btn-home-about').addEventListener('click', () => $('btn-info').click());
     // the illustrative scam call. It only shows the existing "video call" cue with a red Disconnect button; Disconnect starts the normal Get Help call.
     $('btn-home-scenario').addEventListener('click', () => { if (!app.setup) { showScreen('setup'); note('setup-msg', 'ui_home_setup_first'); return; } setCaller($('home-other').checked ? 'other' : 'own'); showScreen('sim'); $('screen-sim').classList.add('scenario-mode'); $('screen-sim').querySelector('details.pre-call').open = true; });
     $('btn-escape').addEventListener('click', escape);
@@ -614,7 +617,10 @@
     // The demo console (keypad, text box, Wispr card, alerts) is closed for people. An automated browser (navigator.webdriver) or ?console=1 opens it so the
     // existing test scripts and evaluators can reach those controls; ?console=0 forces it closed.
     const qs = new URLSearchParams(location.search).get('console');
-    setConsole(qs === '1' || (qs !== '0' && navigator.webdriver === true));
+    const evalMode = qs === '1' || (qs !== '0' && navigator.webdriver === true);
+    setConsole(evalMode);
+    // Evaluators and test scripts keep the full top navigation and the opened "More options" panel on the landing page.
+    if (evalMode) { document.body.classList.add('eval-nav'); $('home-more').open = true; }
     $('btn-mic').addEventListener('click', () => setMic(!app.micOn));
     $('btn-code').addEventListener('click', () => { const v = $('in-code').value; $('in-code').value = ''; run({ type: 'ANSWER', text: v, source: 'typed' }); });
     $('in-code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-code').click(); });

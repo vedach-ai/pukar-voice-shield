@@ -137,6 +137,9 @@
   const NOT_SUBJECT = new Set(['i', 'we', 'ji', 'sir', 'madam', 'beta', 'maine', 'nenu']);
   // A correction, a doubt, a check or an everyday payment in the same sentence: not a clean "I sent it" (kept unclear, she is asked again).
   const SENT_BLOCK = new RegExp(LAT('wait|sorry|i mean|actually|tried|failed|failure|verif\\w*|checking|returned|refund\\w*|if|whether|maybe|last month|rent|emi|loan|cod|delivery|bill|recharge|fees|salary|grocer\\w*|vegetable|kooragay\\w*|milk|tiffin|tuition|electricity|premium|donation'), 'iu');
+  // an everyday purchase is not money lost to the scam ("paid 10 rupees for soap", phone finding 4). Not counted as "I sent it" unless an authority or
+  // scam word is in the same sentence. A small, plain list of household items in en/hi/te; anything else stays as before and is asked again if unclear.
+  const EVERYDAY = new RegExp(LAT('soap|sabun|sabbu|tea|chai|coffee|biscuits?|bread|newspaper|flowers?|auto|rickshaw|bus fare|petrol|medicines?|tablets?|paan') + '|' + strip('साबुन|चाय|कॉफ़ी|दूध|सब्ज़ी|सब्जी|अख़बार|अखबार|फूल|సబ్బు|చాయ్|టీ కి|కాఫీ|పాలు|కూరగాయ|పేపర్|పూలు|ఆటో|మందులు'), 'iu');
   const sentAffirm = toks => {
     const spans = [];
     toks.forEach((x, i) => {
@@ -154,7 +157,7 @@
     });
   };
 
-  const sentClean = (toks, text) => { const n = normalise(text); return sentAffirm(toks) && !familyOnly(n) && !JOKE.test(n) && !SENT_BLOCK.test(n); };
+  const sentClean = (toks, text) => { const n = normalise(text); return sentAffirm(toks) && !familyOnly(n) && !JOKE.test(n) && !SENT_BLOCK.test(n) && !(EVERYDAY.test(n) && !AUTHW.test(n)); };
   // Polite or filler words that do not change what is meant; they are not counted when judging how long an answer is.
   const POLITE = new Set(['ji', 'beta', 'bhai', 'sir', 'madam', 'maam', 'please', 'pls', 'na', 'ah', 'um', 'umm', 'uh', 'ok', 'okay', 'so', 'well', 'bas', 'toh', 'to', 'जी', 'बेटा', 'बेटे', 'भाई', 'प्लीज', 'అండి', 'బాబు', 'అమ్మా']);
   const normalise = s => strip(String(s == null ? '' : s).normalize('NFC').toLowerCase()).replace(/['’‘`´ʼ]/g, '');

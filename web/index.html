@@ -35,17 +35,23 @@
     <h2 data-i18n="ui_home_title"></h2>
     <p class="home-explain" data-i18n="ui_home_explain"></p>
     <p class="sim-statement" data-i18n="ui_sim_statement"></p>
-    <fieldset class="has home-from">
-      <legend data-i18n="ui_calling_from"></legend>
-      <label><input type="radio" name="home-from" id="home-own" value="own" checked> <span data-i18n="ui_own"></span></label>
-      <label><input type="radio" name="home-from" id="home-other" value="other"> <span data-i18n="ui_other"></span></label>
-    </fieldset>
     <button type="button" id="btn-home-call" class="emergency-call" data-i18n="ui_home_call"></button>
     <button type="button" id="btn-home-practice" class="practice-call" data-i18n="ui_home_practice"></button>
-    <button type="button" id="btn-home-scenario" class="practice-call scenario-call" data-i18n="ui_home_scenario"></button>
-    <button type="button" id="btn-home-chat" class="text-action" data-i18n="ui_home_chat"></button>
     <p id="home-msg" class="warn" role="status" aria-live="polite"></p>
-    <p class="home-who" data-i18n="ui_home_who"></p>
+    <details class="optional-panel home-more" id="home-more">
+      <summary data-i18n="ui_home_more"></summary>
+      <fieldset class="has home-from">
+        <legend data-i18n="ui_calling_from"></legend>
+        <label><input type="radio" name="home-from" id="home-own" value="own" checked> <span data-i18n="ui_own"></span></label>
+        <label><input type="radio" name="home-from" id="home-other" value="other"> <span data-i18n="ui_other"></span></label>
+      </fieldset>
+      <button type="button" id="btn-home-chat" class="text-action" data-i18n="ui_home_chat"></button>
+      <button type="button" id="btn-home-scenario" class="practice-call scenario-call" data-i18n="ui_home_scenario"></button>
+      <button type="button" id="btn-home-family" class="text-action" data-i18n="ui_tab_setup"></button>
+      <button type="button" id="btn-home-coord" class="text-action" data-i18n="ui_tab_coord"></button>
+      <button type="button" id="btn-home-about" class="text-action" data-i18n="ui_info"></button>
+      <p class="home-who" data-i18n="ui_home_who"></p>
+    </details>
   </div>
 </section>
 

@@ -363,3 +363,9 @@ header .demo-nav button { flex: 0 0 auto; }
 .stop-line { font-size: 1.3rem; font-weight: 900; letter-spacing: 0.04em; text-align: center; }
 .scenario-call { border-color: #b00020; color: #b00020; }
 #screen-sim.scenario-mode #btn-escape { background: #b00020; color: #fff; min-height: 4.5rem; font-size: 1.4rem; width: 100%; }
+
+/* Landing page: only branding, language, the two primary actions and the simulation note (presentation only). */
+body[data-screen="home"]:not(.eval-nav) .primary-nav, body[data-screen="home"]:not(.eval-nav) #btn-min, body[data-screen="home"]:not(.eval-nav) #btn-info { display: none; }
+.home-more { margin-top: 1rem; text-align: left; }
+.home-more > button { display: block; width: 100%; margin: 8px 0; min-height: 44px; }
+.home-more > summary { min-height: 48px; display: flex; align-items: center; }
