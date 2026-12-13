@@ -4,7 +4,7 @@ Pukar is a browser simulation of a proposed phone service. It does not use real 
 
 ## What was checked on this build
 - Public unit tests (`tests/engine.test.js`): 36 of 36 pass.
-- Browser walk-through of the app (69 checks, English, Hindi, Telugu): see the result recorded in the release note for this commit.
+- Browser walk-through of the app (69 checks, English, Hindi, Telugu): 69 of 69 pass on this tree.
 - Scenario matrix, 237 cases in English, Hindi and Telugu (typed text, voice text, keypad) at each question and at the other-phone code step: 230 pass. The previous public build passed 182.
 - A single answer that covers several questions (for example "the CBI officer on a video call told me to pay") is now acknowledged. Pukar gives the safety message and the family message, then asks only what is still unknown, and waits.
 
