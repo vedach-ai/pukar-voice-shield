@@ -81,7 +81,7 @@
       case 'say': push(pukarBubble(ef.text, ef.key, ef.speaker)); if (!a.hurry()) await a.sayLine(ef.key, ef.text, true); break;
       case 'play_family':
         if (ef.hasRecording && a.rec.url) { const b = el('div', 'bub pukar'); b.appendChild(voiceRow('')); push(b); if (!a.hurry()) await a.playFamilyAudio(); }
-        else { push(pukarBubble(ef.fallback, 'family_text', 'pukar')); if (!a.hurry()) await a.sayLine(ef.fallback === t(a.session.lang, 'family_text') ? 'family_text' : null, ef.fallback, true); }
+        else { push(pukarBubble(ef.fallback, 'family_default', 'pukar')); if (!a.hurry()) await a.sayLine(ef.fallback === t(a.session.lang, 'family_default') ? 'family_default' : null, ef.fallback, true); }
         break;
       case 'alert': a.family.send(ef.number, ef.text); alertCard(ef.text); break;
       case 'note': push(el('div', 'sys', ef.text)); break;

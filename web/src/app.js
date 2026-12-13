@@ -375,7 +375,7 @@
           break;
         case 'play_family':
           if (ef.hasRecording && app.rec.url) { caption('♪ ' + t(app.lang, 'family_intro'), 'note'); if (!hurry()) await playFamilyAudio(); }
-          else { caption(ef.fallback, 'pukar'); if (!hurry()) await sayLine(ef.fallback === t(app.session.lang, 'family_text') ? 'family_text' : null, ef.fallback); }
+          else { caption(ef.fallback, 'pukar'); if (!hurry()) await sayLine(ef.fallback === t(app.session.lang, 'family_default') ? 'family_default' : null, ef.fallback); }
           break;
         case 'alert':
           (app.setup && app.setup.famChans || [app.setup && app.setup.famChan || 'card']).forEach(channel => {

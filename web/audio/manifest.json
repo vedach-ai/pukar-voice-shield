@@ -24,7 +24,6 @@
     "en/details_done": "en/details_done.webm",
     "en/family_intro": "en/family_intro.webm",
     "en/family_intro_chat": "en/family_intro_chat.webm",
-    "en/family_text": "en/family_text.webm",
     "en/greet.1": "en/greet.1.webm",
     "en/greet.2": "en/greet.2.webm",
     "en/hello": "en/hello.webm",
@@ -54,7 +53,6 @@
     "hi/details_done": "hi/details_done.webm",
     "hi/family_intro": "hi/family_intro.webm",
     "hi/family_intro_chat": "hi/family_intro_chat.webm",
-    "hi/family_text": "hi/family_text.webm",
     "hi/greet.1": "hi/greet.1.webm",
     "hi/greet.2": "hi/greet.2.webm",
     "hi/hello": "hi/hello.webm",
@@ -84,7 +82,6 @@
     "te/details_done": "te/details_done.webm",
     "te/family_intro": "te/family_intro.webm",
     "te/family_intro_chat": "te/family_intro_chat.webm",
-    "te/family_text": "te/family_text.webm",
     "te/greet.1": "te/greet.1.webm",
     "te/greet.2": "te/greet.2.webm",
     "te/hello": "te/hello.webm",
@@ -101,6 +98,18 @@
     "te/q_money": "te/q_money.webm",
     "te/q_money_alt": "te/q_money_alt.webm",
     "te/retry": "te/retry.webm",
-    "te/retry_text": "te/retry_text.webm"
+    "te/retry_text": "te/retry_text.webm",
+    "en/pay_ack": "en/pay_ack.webm",
+    "en/pay_neutral": "en/pay_neutral.webm",
+    "en/family_default": "en/family_default.webm",
+    "en/loss_conditional": "en/loss_conditional.webm",
+    "hi/pay_ack": "hi/pay_ack.webm",
+    "hi/pay_neutral": "hi/pay_neutral.webm",
+    "hi/family_default": "hi/family_default.webm",
+    "hi/loss_conditional": "hi/loss_conditional.webm",
+    "te/pay_ack": "te/pay_ack.webm",
+    "te/pay_neutral": "te/pay_neutral.webm",
+    "te/family_default": "te/family_default.webm",
+    "te/loss_conditional": "te/loss_conditional.webm"
   }
 }

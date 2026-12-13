@@ -55,7 +55,7 @@
   }
   const playFamily = (st, effects) => {
     effects.push(say(st, st.channel === 'chat' ? 'family_intro_chat' : 'family_intro'));
-    effects.push({ type: 'play_family', hasRecording: st.hasRecording, fallback: st.familyMessage || t(st.lang, 'family_text') });
+    effects.push({ type: 'play_family', hasRecording: st.hasRecording, fallback: st.familyMessage || t(st.lang, 'family_default') });
   };
 
   function onNoInput(st, effects) {
@@ -186,6 +186,17 @@
     }
   }
 
+  // one answer already covers question 1 and question 2 (an authority demanding a transfer). Question 2 is not spoken again.
+  // Order (founder spec): short acknowledgement, safety guidance, family message, then question 3, unless money is already known sent (then 1930).
+  function answerBoth(st, effects) {
+    effects.push(say(st, 'pay_ack'));
+    effects.push(say(st, st.channel === 'chat' ? 'scam_line_chat' : 'scam_line'));
+    raiseAlert(st, st.channel === 'chat' ? 'alert_chat' : 'alert_scam', effects);
+    playFamily(st, effects);
+    if (st.sentSeen) { effects.push(say(st, 'call_1930')); return enter(st, 'details', effects); }
+    return enter(st, 'q_money', effects);
+  }
+
   function dispatch(prev, ev) {
     const st = Object.assign({}, prev, { config: prev.config });
     const effects = [];
@@ -252,8 +263,8 @@
           effects.push({ type: 'expect', step: st.step, buttonsOnly: st.buttonsOnly });
         } else if (p.kind === 'yes' || p.kind === 'no') answerYesNo(st, p.kind, effects);
         else if (p.kind === 'coercion' && st.step !== 'q_money') {
-          answerYesNo(st, 'yes', effects);
-          if (p.transfer && st.step === 'q_instruct') answerYesNo(st, 'yes', effects);   // an authority demanding a transfer is both the arrest talk and the instruction: go to the money question
+          if (p.transfer && st.step === 'q_arrest') answerBoth(st, effects);   // an authority demanding a transfer is both the arrest talk and the instruction
+          else answerYesNo(st, 'yes', effects);
         }   // describing the scam answers q1 and q2; it says nothing about money sent
         else if (p.intent && st.step === 'q_money') {                 // she is about to send money: stop it and tell the family now
           effects.push(say(st, 'dont_send')); effects.push(say(st, 'callback')); raiseAlert(st, 'alert_intent', effects); end(st, 'intent_to_send', effects);

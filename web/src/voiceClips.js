@@ -10,9 +10,9 @@
   if (typeof require !== 'undefined' && !P.strings) require('./strings.js');
 
   // Every line Pukar can say aloud (engine `say` effects plus the family-message fallback).
-  const SPOKEN_KEYS = ['hello', 'greet', 'family_intro', 'family_intro_chat', 'family_text', 'call_family', 'retry', 'retry_text',
+  const SPOKEN_KEYS = ['hello', 'greet', 'family_intro', 'family_intro_chat', 'family_default', 'call_family', 'retry', 'retry_text',
     'q_arrest', 'q_arrest_alt', 'q_instruct', 'q_instruct_alt', 'q_instruct_chat', 'q_instruct_chat_alt', 'q_money', 'q_money_alt',
-    'scam_line', 'scam_line_chat', 'ack_worry', 'dont_send', 'call_1930', 'money_no', 'no_threat', 'advice_unsure', 'callback', 'ask_code', 'code_wrong',
+    'scam_line', 'scam_line_chat', 'pay_ack', 'ack_worry', 'dont_send', 'call_1930', 'money_no', 'no_threat', 'advice_unsure', 'callback', 'ask_code', 'code_wrong',
     'code_failed', 'ask_details', 'details_done', 'officer', 'coach', 'officer2'];
   const LANGS = ['te', 'hi', 'en'];
   const DB_NAME = 'pukar-clips', STORE = 'clips';

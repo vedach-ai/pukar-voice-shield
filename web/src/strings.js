@@ -45,10 +45,15 @@
       hi: 'आपके परिवार का संदेश।',
       te: 'మీ ఇంట్లో వాళ్ళ దగ్గర నుండి ఒక సందేశం.'
     },
-    family_text: { // fallback when no voice message was recorded
-      en: 'Your family says: this is a scam, call me.',
-      hi: 'आपके घर वाले कह रहे हैं: यह ठगी है, हमें अभी फ़ोन कीजिए।',
-      te: 'మీ ఇంట్లో వాళ్ళు చెప్తున్నారు: ఇది మోసం, వెంటనే మాకు ఫోన్ చేయండి.'
+    family_default: { // default family message when no voice message was recorded; words are EXACTLY the founder-recorded script (docs/finale/duet-handover/audio/NEW_VOICE_LINES.md); hi/te AI-drafted, native review pending
+      en: "Amma, don't worry. Please call me before sending any money.",
+      hi: "माँ, घबराइए मत। कृपया पैसे भेजने से पहले मुझे फ़ोन कीजिए।",
+      te: "అమ్మా, కంగారు పడకండి. డబ్బులు పంపే ముందు నాకు ఫోన్ చేయండి."
+    },
+    pay_ack: { // said once when one answer already covers questions 1 and 2; words are EXACTLY the founder-recorded script; hi/te AI-drafted, native review pending
+      en: "I understand. You said they asked you to pay money.",
+      hi: "समझ में आया। आपने बताया कि वे आपसे पैसे देने को कह रहे हैं।",
+      te: "అర్థమైంది. వాళ్ళు మిమ్మల్ని డబ్బులు కట్టమని అడిగారని చెప్పారు."
     },
     q_instruct: { // BRIEF (en, hi, te)
       en: 'Did they say stay on video, pay, or install anything?',
