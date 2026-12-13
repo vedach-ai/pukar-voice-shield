@@ -34,6 +34,7 @@
   <div class="emergency-card">
     <h2 data-i18n="ui_home_title"></h2>
     <p class="home-explain" data-i18n="ui_home_explain"></p>
+    <p class="sim-statement" data-i18n="ui_sim_statement"></p>
     <fieldset class="has home-from">
       <legend data-i18n="ui_calling_from"></legend>
       <label><input type="radio" name="home-from" id="home-own" value="own" checked> <span data-i18n="ui_own"></span></label>
@@ -41,6 +42,7 @@
     </fieldset>
     <button type="button" id="btn-home-call" class="emergency-call" data-i18n="ui_home_call"></button>
     <button type="button" id="btn-home-practice" class="practice-call" data-i18n="ui_home_practice"></button>
+    <button type="button" id="btn-home-scenario" class="practice-call scenario-call" data-i18n="ui_home_scenario"></button>
     <button type="button" id="btn-home-chat" class="text-action" data-i18n="ui_home_chat"></button>
     <p id="home-msg" class="warn" role="status" aria-live="polite"></p>
     <p class="home-who" data-i18n="ui_home_who"></p>
@@ -130,10 +132,16 @@
 
 <section id="screen-sim" hidden>
 <div class="hero" id="hero-sim"><h2 data-i18n="hero_sim_t"></h2></div>
+  <p class="sim-statement" data-i18n="ui_sim_statement"></p>
+  <p id="state-line" class="state-line" role="status" aria-live="polite"></p>
+  <button type="button" id="btn-console" class="text-action" aria-expanded="false" data-i18n="ui_console_open"></button>
   <div id="practice-banner" class="banner" hidden data-i18n="ui_practice_banner"></div>
-  <details class="optional-panel pre-call demo-only">
+  <details class="optional-panel pre-call demo-only console-only">
     <summary data-i18n="ui_pre_call"></summary>
     <section id="intercept" class="intercept" aria-labelledby="ic-title">
+    <p class="stop-line" data-i18n="ui_stop_line"></p>
+    <p class="scenario-label" data-i18n="ui_scenario_label"></p>
+    <p class="scenario-arrest" data-i18n="ui_scenario_arrest"></p>
     <h2 id="ic-title" data-i18n="ui_ic_title"></h2>
     <div class="vidcall">
       <p class="simtag" data-i18n="ui_ic_sim"></p>
@@ -149,7 +157,7 @@
     <p class="note" data-i18n="ui_ic_note"></p>
     </section>
   </details>
-  <details class="optional-panel demo-options demo-only">
+  <details class="optional-panel demo-options demo-only console-only">
     <summary data-i18n="ui_demo_phone"></summary>
     <div class="devbox">
     <p><b data-i18n="ui_dev_title"></b></p>
@@ -189,6 +197,7 @@
       <div id="yesno" class="row">
         <button type="button" id="btn-yes" class="big" data-i18n="ui_yes" disabled></button>
         <button type="button" id="btn-no" class="big" data-i18n="ui_no" disabled></button>
+        <button type="button" id="btn-unsure" class="big" data-i18n="ui_unsure" disabled></button>
         <button type="button" id="btn-mic" class="big mic" aria-pressed="false"><span data-i18n="ui_mic"></span></button>
       </div>
       <p id="mic-status" aria-live="polite"></p>
@@ -202,7 +211,7 @@
         <p id="wf-intent" class="note" aria-live="polite"></p>
       </div>
 
-      <div id="keypad" class="keypad" role="group" aria-label="keypad">
+      <div id="keypad" class="keypad console-only" role="group" aria-label="keypad">
         <div id="kp-display" class="kpd" aria-hidden="true"></div>
         <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
         <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
@@ -223,7 +232,7 @@
         <button type="button" id="btn-details" data-i18n="ui_send"></button>
       </div>
 
-      <details class="optional-panel demo demo-only demo-during">
+      <details class="optional-panel demo demo-only demo-during console-only">
         <summary data-i18n="ui_demo_options"></summary>
         <p class="note" data-i18n="ui_demo_help"></p>
         <div class="row">
@@ -236,7 +245,7 @@
         </div>
       </details>
 
-      <details id="wispr-card" class="optional-panel wispr demo-only demo-during">
+      <details id="wispr-card" class="optional-panel wispr demo-only demo-during console-only">
         <summary id="wispr-title" data-i18n="ui_wispr_title"></summary>
         <div class="optional-content">
         <p class="note" data-i18n="ui_wispr_help"></p>
@@ -256,7 +265,7 @@
       </details>
     </div>
 
-    <aside class="card" aria-label="Family alerts">
+    <aside class="card console-only" aria-label="Family alerts">
       <h2 data-i18n="ui_family_panel"></h2>
       <div id="alerts"><p id="no-alerts" data-i18n="ui_no_alerts"></p></div>
       <div id="summary-out" hidden>

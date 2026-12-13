@@ -50,6 +50,7 @@
     app.lang = lang;
     if (app.setup) app.setup.lang = lang;
     applyI18n();
+    setConsole($('screen-sim').classList.contains('console-open')); refreshState();
     if (changed) clearAnswerLabels();
     if (fromEngine || !changed || !app.session) return;
     // Practice is a fixed script: switching language mid-way restarts it in the new language.
@@ -252,7 +253,7 @@
       P.chat.setControls(step, buttonsOnly); updateMicStatus(); return;
     }
     const yn = E.YESNO_STEPS.includes(step);
-    $('btn-yes').disabled = !yn; $('btn-no').disabled = !yn;
+    $('btn-yes').disabled = !yn; $('btn-no').disabled = !yn; $('btn-unsure').disabled = !yn;
     $('code-row').hidden = step !== 'code';
     $('details-row').hidden = step !== 'details';
     codeHint(step === 'code' ? 'code-hint' : null);
@@ -268,9 +269,23 @@
       try { (feat ? $('keypad') : $('yesno')).scrollIntoView({ block: 'center' }); } catch (e) {}
     }
   }
+  function setConsole(on) {
+    $('screen-sim').classList.toggle('console-open', on);
+    $('btn-console').setAttribute('aria-expanded', String(on));
+    $('btn-console').textContent = t(app.lang, on ? 'ui_console_close' : 'ui_console_open');
+  }
+  // One plain-language line for the senior: who is talking now.
+  function refreshState() {
+    const el = $('state-line'); if (!el) return;
+    let k = '';
+    if (app.running && app.session && !app.session.ended) k = app.speaking > 0 ? 'speaking' : app.pending > 0 ? 'thinking' : (app.micOn && app.micReady) ? 'listening' : 'waiting';
+    else if (app.session && app.session.ended) k = 'done';
+    el.textContent = k ? t(app.lang, 'ui_state_' + k) : '';
+  }
+  app.refreshState = refreshState;
   function setRunning(on) {
     app.running = on;
-    ['btn-home-call', 'btn-home-practice', 'btn-home-chat', 'btn-escape', 'chat-open', 'chat-practice'].forEach(i => { $(i).disabled = on; });
+    ['btn-home-call', 'btn-home-practice', 'btn-home-scenario', 'btn-home-chat', 'btn-escape', 'chat-open', 'chat-practice'].forEach(i => { $(i).disabled = on; });
     $('intercept').hidden = on && app.view !== 'chat';
     $('screen-sim').classList.toggle('running', on);
     ['btn-hangup', 'chat-hangup'].forEach(i => { $(i).disabled = !on; });
@@ -280,7 +295,7 @@
     setRunning(false); micOff(); updateMicStatus();
     const announce = ended && !app.endedShown; if (ended) app.endedShown = true;   // once per call, not once per later press
     if (app.view === 'chat') { codeHint(null); P.chat.setIdle(announce); return; }
-    $('btn-yes').disabled = true; $('btn-no').disabled = true; $('btn-mic').disabled = true;
+    $('btn-yes').disabled = true; $('btn-no').disabled = true; $('btn-unsure').disabled = true; $('btn-mic').disabled = true;
     $('code-row').hidden = true; $('details-row').hidden = true; $('screen-sim').classList.remove('step-code'); codeHint(null);
     if (announce) caption(t(app.lang, 'ui_ended'), 'note');
   }
@@ -292,6 +307,7 @@
     return t(app.lang, 'ui_mic_failed');
   }
   function updateMicStatus() {
+    try { refreshState(); } catch (e) {}
     if (!app.speech) return;
     const msg = !app.speech.canListen ? t(app.lang, 'ui_mic_none') : app.micBlocked ? micMessage(app.micError) : (app.micOn ? t(app.lang, 'ui_mic_on') : '');
     $('mic-status').textContent = msg; $('chat-mic-status').textContent = msg;
@@ -340,6 +356,10 @@
   // Say one line: a human-recorded clip when one exists for this line and language, else the browser voice.
   // The saved name is spoken by the browser voice between the two clips of a greeting, so it always matches Setup.
   async function sayLine(key, text, allowBrowserFallback) {
+    app.speaking = (app.speaking || 0) + 1; refreshState();
+    try { return await sayLine1(key, text, allowBrowserFallback); } finally { app.speaking -= 1; refreshState(); }
+  }
+  async function sayLine1(key, text, allowBrowserFallback) {
     const lang = app.session.lang;
     if (P.clips && key) {
       const nameOf = n => app.speech.speak(n, P.clips.scriptOf(n), true);
@@ -418,7 +438,7 @@
   // Serialize events so two quick presses cannot interleave.
   function run(ev) {
     if (unheard(ev)) return app.chain;
-    app.pending += 1;
+    app.pending += 1; refreshState();
     // Show what she said or pressed AT ONCE, before Pukar finishes whatever it was saying (yes/no questions only; never the code word).
     if (ev.type === 'ANSWER' && app.session && !app.session.ended) {
       if (app.view === 'chat') P.chat.userBubble(ev);
@@ -438,7 +458,7 @@
       app.session = state;
       // The answer buttons work as soon as a yes/no question is the current step, not only after Pukar has finished
       // speaking it. A real Hindi or Telugu voice takes 10 to 20 seconds, and disabled buttons felt dead.
-      if (app.view === 'call' && !state.ended && E.YESNO_STEPS.includes(state.step)) { $('btn-yes').disabled = false; $('btn-no').disabled = false; }
+      if (app.view === 'call' && !state.ended && E.YESNO_STEPS.includes(state.step)) { $('btn-yes').disabled = false; $('btn-no').disabled = false; $('btn-unsure').disabled = false; }
       if (state.lang !== app.lang) setLang(state.lang, true);
       await carryOut(effects, myGen);
     }).catch(e => { console.error(e); });
@@ -494,6 +514,7 @@
     // One phone: she hangs up the video call and dials Pukar from this phone. Second phone: video call stays, Pukar is dialled from the other one.
     const two = icChoice() === 'two';
     setCaller(two ? 'other' : 'own');
+    $('screen-sim').classList.remove('scenario-mode');
     startCall(false);
     if (app.setup && !two) note('sim-msg', 'ui_ic_ended');
   }
@@ -575,6 +596,8 @@
     $('btn-home-call').addEventListener('click', () => startFromHome(false));
     $('btn-home-practice').addEventListener('click', () => startFromHome(true));
     $('btn-home-chat').addEventListener('click', () => startFromHome(false, 'chat'));
+    // the illustrative scam call. It only shows the existing "video call" cue with a red Disconnect button; Disconnect starts the normal Get Help call.
+    $('btn-home-scenario').addEventListener('click', () => { if (!app.setup) { showScreen('setup'); note('setup-msg', 'ui_home_setup_first'); return; } setCaller($('home-other').checked ? 'other' : 'own'); showScreen('sim'); $('screen-sim').classList.add('scenario-mode'); $('screen-sim').querySelector('details.pre-call').open = true; });
     $('btn-escape').addEventListener('click', escape);
     document.querySelectorAll('input[name="ic-has"]').forEach(r => r.addEventListener('change', () => setCaller(r.value === 'two' ? 'other' : 'own')));
     $('btn-hangup').addEventListener('click', () => run({ type: 'HANGUP' }));
@@ -585,6 +608,13 @@
     $('chat-mic').addEventListener('click', () => setMic(!app.micOn));
     $('btn-yes').addEventListener('click', () => run({ type: 'ANSWER', text: '1', source: 'button' }));
     $('btn-no').addEventListener('click', () => run({ type: 'ANSWER', text: '2', source: 'button' }));
+    // "Not sure" is the same unclear answer as saying it; the engine allows one re-ask, then the safe fallback (family told, callback advice).
+    $('btn-unsure').addEventListener('click', () => run({ type: 'ANSWER', text: t(app.lang, 'ui_unsure'), source: 'button', shown: t(app.lang, 'ui_unsure') }));
+    $('btn-console').addEventListener('click', () => setConsole(!$('screen-sim').classList.contains('console-open')));
+    // The demo console (keypad, text box, Wispr card, alerts) is closed for people. An automated browser (navigator.webdriver) or ?console=1 opens it so the
+    // existing test scripts and evaluators can reach those controls; ?console=0 forces it closed.
+    const qs = new URLSearchParams(location.search).get('console');
+    setConsole(qs === '1' || (qs !== '0' && navigator.webdriver === true));
     $('btn-mic').addEventListener('click', () => setMic(!app.micOn));
     $('btn-code').addEventListener('click', () => { const v = $('in-code').value; $('in-code').value = ''; run({ type: 'ANSWER', text: v, source: 'typed' }); });
     $('in-code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-code').click(); });

@@ -347,3 +347,19 @@ header .demo-nav button { flex: 0 0 auto; }
 #screen-sim.step-code #wf-box { display: none; }
 .code-label { flex-basis: 100%; font-weight: 600; }
 .home-from { margin: 10px 0; }
+
+/* senior view first; evaluator controls live in the demo console */
+.sim-statement { font-size: 0.95rem; margin: 0.4rem 0; padding: 0.4rem 0.6rem; border-left: 4px solid #555; background: #f4f4f4; }
+.state-line { font-size: 1.25rem; font-weight: 700; min-height: 1.6rem; margin: 0.4rem 0; }
+#screen-sim:not(.console-open) .console-only { display: none !important; }
+#screen-sim:not(.console-open) .grid { grid-template-columns: 1fr; }
+#btn-unsure { background: #fff; border: 3px solid #555; }
+
+/* illustrative scam-call scenario (reuses the existing video-call cue and Disconnect button) */
+#screen-sim.scenario-mode details.pre-call { display: block !important; border: 3px solid #b00020; }
+#screen-sim.scenario-mode:not(.running) .grid, #screen-sim.scenario-mode:not(.running) .start-actions { display: none; }
+.scenario-label { font-weight: 700; color: #7a0014; background: #fff0f0; padding: 0.4rem 0.6rem; border: 2px dashed #b00020; }
+.scenario-arrest { font-size: 1.5rem; font-weight: 800; margin: 0.6rem 0; }
+.stop-line { font-size: 1.3rem; font-weight: 900; letter-spacing: 0.04em; text-align: center; }
+.scenario-call { border-color: #b00020; color: #b00020; }
+#screen-sim.scenario-mode #btn-escape { background: #b00020; color: #fff; min-height: 4.5rem; font-size: 1.4rem; width: 100%; }

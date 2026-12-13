@@ -177,6 +177,7 @@
       }
       effects.push(say(st, st.channel === 'chat' ? 'scam_line_chat' : 'scam_line'));
       raiseAlert(st, st.channel === 'chat' ? 'alert_chat' : 'alert_scam', effects);
+      if (st.sentSeen) { effects.push(say(st, 'call_1930')); return enter(st, 'details', effects); }   // loss already stated, Q3 is not asked again
       return enter(st, 'q_money', effects);
     }
     if (st.step === 'q_money') {
