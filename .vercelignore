@@ -1,0 +1,11 @@
+# Files Vercel does not need to upload. The static app is in web/.
+tests/
+docs/
+Dockerfile
+docker-compose.yml
+.dockerignore
+.git
+.gitignore
+node_modules
+*.log
+*.zip
